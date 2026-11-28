@@ -1,9 +1,9 @@
 <script lang="ts">
 	/**
-	 * Soft Wash text input. Date / time / datetime-local use WashDatePicker and
-	 * WashTimePicker (dropdown + calendar / analog clock), not native browser pickers.
+	 * Soft Wash text input. Date / time / datetime-local use Wash pickers, not native inputs.
 	 */
 	import WashDatePicker from '$lib/component/wash/datepicker/WashDatePicker.svelte';
+	import WashDateTimePicker from '$lib/component/wash/datetimepicker/WashDateTimePicker.svelte';
 	import WashTimePicker from '$lib/component/wash/timepicker/WashTimePicker.svelte';
 	import {
 		dateOfBirthMaxIso,
@@ -164,11 +164,10 @@
 	});
 </script>
 
-{#if isDateField || isDateTimeField}
+{#if isDateField}
 	<WashDatePicker
 		{id}
-		value={value ?? ''}
-		includeTime={isDateTimeField}
+		bind:value
 		min={pickerMin}
 		max={pickerMax}
 		{disabled}
@@ -178,7 +177,21 @@
 		className={className ?? ''}
 		placeholder={inputPlaceholderText}
 		aria-label={ariaLabel}
-		onChange={isDateTimeField ? onDateTimeChange : emitSyntheticInput}
+		onChange={emitSyntheticInput}
+	/>
+{:else if isDateTimeField}
+	<WashDateTimePicker
+		{id}
+		bind:value
+		min={pickerMin}
+		max={pickerMax}
+		{disabled}
+		{required}
+		name={nameText}
+		size={pickerSize}
+		className={className ?? ''}
+		aria-label={ariaLabel}
+		onChange={onDateTimeChange}
 	/>
 {:else if isTimeField}
 	<WashTimePicker

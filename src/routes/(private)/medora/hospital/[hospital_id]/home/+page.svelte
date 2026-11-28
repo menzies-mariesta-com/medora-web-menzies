@@ -6,15 +6,9 @@
 	import {
 		clampISODate,
 		formatRangeValue,
-		parseRangeValue,
-		toISODate
+		parseRangeValue
 	} from '$lib/util/wash-calendar-date.util';
-	import WashCalendar from '$lib/component/wash/calendar/WashCalendar.svelte';
-	import {
-		dropdownPlacementClassName,
-		measureDropdownPlacement,
-		type DropdownPlacement
-	} from '@menzies-mariesta-com/menzies-design-wash-ui/core';
+	import WashDateRangePicker from '$lib/component/wash/daterangepicker/WashDateRangePicker.svelte';
 	import { m } from '$lib/paraglide/messages';
 	import type {
 		HospitalHomeCheckInRatio,
@@ -52,20 +46,14 @@
 
 	let loading = $state(false);
 	let dateDraft = $state('');
-	let dateMenuOpen = $state(false);
-	let dateDetailsEl = $state<HTMLDetailsElement | null>(null);
-	let datePlacement = $state<DropdownPlacement>({
-		top: false,
-		end: false,
-		maxHeight: 360
-	});
 	let visitsChartContainer: HTMLDivElement | null = $state(null);
 
 	type BarPoint = { label: string; value: number };
 
-	const displayDates = $derived(
-		dateMenuOpen && dateDraft ? dateDraft : (filters?.dates ?? dateDraft)
-	);
+	$effect(() => {
+		const d = filters?.dates;
+		if (d) dateDraft = d;
+	});
 
 	function displayOrNA(value: number | null | undefined): string {
 		if (value == null) return 'N/A';
@@ -114,24 +102,18 @@
 		);
 	}
 
-	function closeDateMenu() {
-		dateMenuOpen = false;
-		if (dateDetailsEl) dateDetailsEl.open = false;
-	}
-
 	async function applyDates(nextDates: string) {
 		if (!isCompleteRange(nextDates)) return;
-		if (filters?.dates === nextDates) {
-		nextDates = clampRangeToBounds(nextDates);
-			dateDraft = nextDates;
-			closeDateMenu();
+		const clamped = clampRangeToBounds(nextDates);
+		if (filters?.dates === clamped) {
+			dateDraft = clamped;
 			return;
 		}
 		loading = true;
-		dateDraft = nextDates;
+		dateDraft = clamped;
 		try {
 			const nextUrl = new URL(page.url);
-			nextUrl.searchParams.set('dates', nextDates);
+			nextUrl.searchParams.set('dates', clamped);
 			await goto(`${nextUrl.pathname}${nextUrl.search}`, {
 				keepFocus: true,
 				noScroll: true,
@@ -139,7 +121,6 @@
 			});
 		} finally {
 			loading = false;
-			closeDateMenu();
 		}
 	}
 
@@ -147,49 +128,12 @@
 		void applyDates(defaultDateRange());
 	}
 
-	function updateDatePlacement() {
-		if (!dateDetailsEl) return;
-		datePlacement = measureDropdownPlacement(dateDetailsEl, {
-			panelWidth: 320,
-			panelHeight: 360
-		});
-	}
-
-	function onDateDetailsToggle(e: Event) {
-		const el = e.currentTarget as HTMLDetailsElement;
-		dateMenuOpen = el.open;
-		if (el.open) {
-			dateDraft = filters?.dates ?? dateDraft;
-			updateDatePlacement();
-		}
-	}
-
 	function onCalendarChange(value: string) {
-		dateDraft = value;
 		dateDraft = isCompleteRange(value) ? clampRangeToBounds(value) : value;
 		if (isCompleteRange(dateDraft)) {
 			void applyDates(dateDraft);
+		}
 	}
-	}
-
-	$effect(() => {
-		if (!dateMenuOpen) return;
-		const onPointer = (ev: PointerEvent) => {
-			const t = ev.target as Node | null;
-			if (dateDetailsEl && t && !dateDetailsEl.contains(t)) {
-				closeDateMenu();
-			}
-		};
-		const onKey = (ev: KeyboardEvent) => {
-			if (ev.key === 'Escape') closeDateMenu();
-		};
-		document.addEventListener('pointerdown', onPointer, true);
-		document.addEventListener('keydown', onKey);
-		return () => {
-			document.removeEventListener('pointerdown', onPointer, true);
-			document.removeEventListener('keydown', onKey);
-		};
-	});
 
 	$effect(() => {
 		const series = visitsByDay;
@@ -244,40 +188,17 @@
 	<div
 		class="flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:gap-3"
 	>
-		<div class="flex min-w-0 flex-wrap items-center gap-2">
+		<div class="flex min-w-0 flex-col gap-2 sm:max-w-md">
 			<span class="text-sm font-semibold text-base-content/80">
-				{msg.hospital_home_filters_label()}
+				{msg.hospital_home_filters_label()} — {msg.hospital_home_date_range()}
 			</span>
-
-			<details
-				bind:this={dateDetailsEl}
-				class={dropdownPlacementClassName(datePlacement, 'dropdown')}
-				ontoggle={onDateDetailsToggle}
-			>
-				<summary
-					class="btn btn-sm cursor-pointer gap-2 border-base-300"
-					class:cursor-not-allowed={loading}
-					aria-label={msg.hospital_home_date_range_aria()}
-				>
-					<span class="opacity-70">{msg.hospital_home_date_range()}</span>
-					<span class="font-mono text-xs sm:text-sm">{displayDates}</span>
-				</summary>
-				<div
-					class="dropdown-content z-40 mt-1 w-[min(100vw-2rem,20rem)] overflow-hidden rounded-box bg-base-100 p-0 shadow-md"
-				>
-					<WashCalendar
-						mode="range"
-						bind:value={dateDraft}
-						size="sm"
-						min={dateRangeBounds.min}
-						max={dateRangeBounds.max}
-						bordered={false}
-						aria-label={msg.hospital_home_date_range_aria()}
-						onChange={onCalendarChange}
-						className="w-full !max-w-none"
-					/>
-				</div>
-			</details>
+			<WashDateRangePicker
+				bind:value={dateDraft}
+				min={dateRangeBounds.min}
+				max={dateRangeBounds.max}
+				aria-label={msg.hospital_home_date_range_aria()}
+				onChange={onCalendarChange}
+			/>
 		</div>
 
 		<div class="flex items-center gap-2">

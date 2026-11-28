@@ -18,7 +18,6 @@
 		canGoToAdjacentMonth,
 		clampISODate,
 		compareISODate,
-		currentTimeRounded,
 		daysInMonth,
 		formatDateTimeLocal,
 		formatMultiValue,
@@ -197,6 +196,11 @@
 	const cells = $derived(
 		buildMonthCells(viewMonth, firstDayOfWeek, showOutsideDays)
 	);
+	const cellWeeks = $derived(
+		Array.from({ length: Math.ceil(cells.length / 7) }, (_, weekIndex) =>
+			cells.slice(weekIndex * 7, weekIndex * 7 + 7)
+		)
+	);
 	const rangeParsed = $derived(
 		mode === 'range' ? parseRangeValue(value) : null
 	);
@@ -283,16 +287,6 @@
 		const day = selectedDay || todayISO;
 		setValue(formatDateTimeLocal(day, t));
 		focusISO = day;
-	}
-
-	function goToday() {
-		const t = clampISODate(todayISO, min, max);
-		moveViewTo(t);
-		if (mode === 'single') {
-			if (withTime) {
-				setValue(formatDateTimeLocal(t, currentTimeRounded(timeStep)));
-			} else setValue(t);
-		}
 	}
 
 	function updateNavPlacement(
@@ -405,32 +399,36 @@
 <div
 	id={rootId}
 	class={shellClass}
-	role="group"
+	role="application"
 	tabindex="0"
 	aria-label={ariaLabel}
 	onkeydown={onKeyDown}
 >
+	<div class="wash-calendar__ui">
 	<div class="wash-calendar__header">
-		<button
-			type="button"
-			class="btn btn-ghost btn-square btn-sm btn-primary cursor-pointer"
-			aria-label="Previous month"
-			title="Previous month"
-			disabled={!canGoPrevMonth}
-			onclick={() => {
-				if (!canGoPrevMonth) return;
-				moveViewTo(toISODate(addMonths(viewMonth, -1)));
-			}}
+		<div
+			class="tooltip tooltip-primary tooltip-bottom"
+			data-tip="Previous month"
 		>
-			<LucideChevronLeft className="size-4" />
-		</button>
+			<button
+				type="button"
+				class="btn btn-ghost btn-square btn-sm btn-primary wash-calendar__step cursor-pointer"
+				aria-label="Previous month"
+				disabled={!canGoPrevMonth}
+				onclick={() => {
+					if (!canGoPrevMonth) return;
+					moveViewTo(toISODate(addMonths(viewMonth, -1)));
+				}}
+			>
+				<LucideChevronLeft className="size-4" />
+			</button>
+		</div>
 
-		<label class="wash-calendar__caption" for="{rootId}-month">Month</label>
 		<details
 			bind:this={monthDetailsEl}
 			class={dropdownPlacementClassName(
 				monthPlacement,
-				'wash-calendar__nav-dropdown'
+				'wash-calendar__nav-dropdown wash-calendar__nav-dropdown--month dropdown-no-hover'
 			)}
 			ontoggle={(e) => {
 				const el = e.currentTarget;
@@ -446,7 +444,7 @@
 		>
 			<summary
 				id="{rootId}-month"
-				class="btn btn-ghost btn-sm border border-base-300 wash-calendar__nav-trigger cursor-pointer [&::-webkit-details-marker]:hidden {compact
+				class="btn btn-ghost btn-sm wash-calendar__nav-trigger cursor-pointer [&::-webkit-details-marker]:hidden {compact
 					? 'btn-xs'
 					: ''}"
 				aria-label="Month: {months[viewMonth.getMonth()]?.label ?? ''}"
@@ -462,14 +460,14 @@
 					stroke-width="2"
 					stroke-linecap="round"
 					stroke-linejoin="round"
-					class="size-3.5 shrink-0 opacity-60"
+					class="wash-calendar__nav-chevron size-3.5 shrink-0 opacity-60"
 					aria-hidden="true"
 				>
 					<path d="m6 9 6 6 6-6" />
 				</svg>
 			</summary>
 			<ul
-				class="menu menu-sm dropdown-content wash-calendar__nav-menu {DROPDOWN_PANEL_Z} {DROPDOWN_PANEL_OVERFLOW} rounded-box border border-ink-border bg-base-100 shadow-[var(--shadow-paper-md)] {monthPlacement.top
+				class="menu menu-sm dropdown-content wash-scroll-native wash-calendar__nav-menu {DROPDOWN_PANEL_Z} {DROPDOWN_PANEL_OVERFLOW} rounded-box border border-ink-border bg-base-100 shadow-[var(--shadow-paper-md)] {monthPlacement.top
 					? 'mb-1'
 					: 'mt-1'}"
 				style:max-height="{dropdownPanelStyle(monthPlacement).maxHeight}px"
@@ -503,12 +501,11 @@
 			</ul>
 		</details>
 
-		<label class="wash-calendar__caption" for="{rootId}-year">Year</label>
 		<details
 			bind:this={yearDetailsEl}
 			class={dropdownPlacementClassName(
 				yearPlacement,
-				'wash-calendar__nav-dropdown wash-calendar__nav-dropdown--year'
+				'wash-calendar__nav-dropdown wash-calendar__nav-dropdown--year dropdown-no-hover'
 			)}
 			ontoggle={(e) => {
 				const el = e.currentTarget;
@@ -524,7 +521,7 @@
 		>
 			<summary
 				id="{rootId}-year"
-				class="btn btn-ghost btn-sm border border-base-300 wash-calendar__nav-trigger cursor-pointer [&::-webkit-details-marker]:hidden {compact
+				class="btn btn-ghost btn-sm wash-calendar__nav-trigger cursor-pointer [&::-webkit-details-marker]:hidden {compact
 					? 'btn-xs'
 					: ''}"
 				aria-label="Year: {viewMonth.getFullYear()}"
@@ -538,14 +535,14 @@
 					stroke-width="2"
 					stroke-linecap="round"
 					stroke-linejoin="round"
-					class="size-3.5 shrink-0 opacity-60"
+					class="wash-calendar__nav-chevron size-3.5 shrink-0 opacity-60"
 					aria-hidden="true"
 				>
 					<path d="m6 9 6 6 6-6" />
 				</svg>
 			</summary>
 			<ul
-				class="menu menu-sm dropdown-content wash-calendar__nav-menu {DROPDOWN_PANEL_Z} {DROPDOWN_PANEL_OVERFLOW} rounded-box border border-ink-border bg-base-100 shadow-[var(--shadow-paper-md)] {yearPlacement.top
+				class="menu menu-sm dropdown-content wash-scroll-native wash-calendar__nav-menu {DROPDOWN_PANEL_Z} {DROPDOWN_PANEL_OVERFLOW} rounded-box border border-ink-border bg-base-100 shadow-[var(--shadow-paper-md)] {yearPlacement.top
 					? 'mb-1'
 					: 'mt-1'}"
 				style:max-height="{dropdownPanelStyle(yearPlacement).maxHeight}px"
@@ -579,102 +576,104 @@
 			</ul>
 		</details>
 
-		<button
-			type="button"
-			class="btn btn-ghost btn-square btn-sm btn-primary cursor-pointer"
-			aria-label="Next month"
-			title="Next month"
-			disabled={!canGoNextMonth}
-			onclick={() => {
-				if (!canGoNextMonth) return;
-				moveViewTo(toISODate(addMonths(viewMonth, 1)));
-			}}
-		>
-			<LucideChevronRight className="size-4" />
-		</button>
-
-		<button type="button" class="btn btn-ghost btn-sm cursor-pointer" onclick={goToday}>
-			Today
-		</button>
+		<div class="tooltip tooltip-primary tooltip-bottom" data-tip="Next month">
+			<button
+				type="button"
+				class="btn btn-ghost btn-square btn-sm btn-primary wash-calendar__step cursor-pointer"
+				aria-label="Next month"
+				disabled={!canGoNextMonth}
+				onclick={() => {
+					if (!canGoNextMonth) return;
+					moveViewTo(toISODate(addMonths(viewMonth, 1)));
+				}}
+			>
+				<LucideChevronRight className="size-4" />
+			</button>
+		</div>
 	</div>
 
-	<div id="{rootId}-caption" class="wash-calendar__caption">
+	<div id="{rootId}-caption" class="wash-calendar__caption sr-only">
 		{months[viewMonth.getMonth()]?.label}
 		{viewMonth.getFullYear()}
 	</div>
 
-	<div
-		class="wash-calendar__grid"
-		role="grid"
-		aria-labelledby="{rootId}-caption"
-	>
-		{#each weekdays as label (label)}
-			<div class="wash-calendar__weekday" role="columnheader" aria-label={label}>
-				{label}
-			</div>
-		{/each}
-
-		{#each cells as cell, index (cell.iso || `empty-${index}`)}
-			{#if !cell.iso}
-				<div class="wash-calendar__day-empty" aria-hidden="true"></div>
-			{:else}
-				{@const disabled = isDisabled(cell.iso, cell.date)}
-				{@const isToday = cell.iso === todayISO}
-				{@const isFocus = cell.iso === focusISO}
-				{@const meta = getDayMeta?.(cell.iso, cell.date)}
-				{@const marked = Boolean(meta?.marked || markedSet.has(cell.iso))}
-				{@const selection = (() => {
-					let selected = false;
-					let inRange = false;
-					let rangeEdge = false;
-					if (mode === 'single')
-						selected = selectedDay === cell.iso;
-					else if (mode === 'multi' && multiSet)
-						selected = multiSet.has(cell.iso);
-					else if (mode === 'range' && rangeParsed) {
-						const start = rangeParsed.start;
-						const end = rangeParsed.end || rangeAnchor || '';
-						if (start && end) {
-							inRange = isISOInRange(cell.iso, start, end);
-							rangeEdge = cell.iso === start || cell.iso === end;
-							selected = rangeEdge;
-						} else if (start) selected = cell.iso === start;
-					}
-					return { selected, inRange, rangeEdge };
-				})()}
-				<button
-					type="button"
-					role="gridcell"
-					tabindex={isFocus ? 0 : -1}
-					aria-selected={selection.selected || selection.inRange}
-					aria-current={isToday ? 'date' : undefined}
-					aria-disabled={disabled || undefined}
-					{disabled}
-					class={[
-						'wash-calendar__day',
-						!cell.inMonth && 'wash-calendar__day--outside',
-						isToday && !selection.selected && 'wash-calendar__day--today',
-						selection.inRange &&
-							!selection.rangeEdge &&
-							'wash-calendar__day--in-range',
-						selection.selected && 'wash-calendar__day--selected',
-						disabled && 'wash-calendar__day--disabled',
-						meta?.className
-					]
-						.filter(Boolean)
-						.join(' ')}
-					onclick={() => selectDay(cell.iso, cell.date)}
-					onfocus={() => {
-						focusISO = cell.iso;
-					}}
-				>
-					<span>{cell.day}</span>
-					{#if marked}
-						<span class="wash-calendar__mark" aria-hidden="true"></span>
-					{/if}
-				</button>
-			{/if}
-		{/each}
+	<table class="wash-calendar__grid" aria-labelledby="{rootId}-caption">
+		<thead>
+			<tr>
+				{#each weekdays as label (label)}
+					<th class="wash-calendar__weekday" scope="col">{label}</th>
+				{/each}
+			</tr>
+		</thead>
+		<tbody>
+			{#each cellWeeks as week, weekIndex (weekIndex)}
+				<tr>
+					{#each week as cell, cellIndex (`${weekIndex}-${cellIndex}`)}
+						{#if !cell.iso}
+							<td class="wash-calendar__day-empty" aria-hidden="true"></td>
+						{:else}
+							{@const disabled = isDisabled(cell.iso, cell.date)}
+							{@const isToday = cell.iso === todayISO}
+							{@const isFocus = cell.iso === focusISO}
+							{@const meta = getDayMeta?.(cell.iso, cell.date)}
+							{@const marked = Boolean(meta?.marked || markedSet.has(cell.iso))}
+							{@const selection = (() => {
+								let selected = false;
+								let inRange = false;
+								let rangeEdge = false;
+								if (mode === 'single')
+									selected = selectedDay === cell.iso;
+								else if (mode === 'multi' && multiSet)
+									selected = multiSet.has(cell.iso);
+								else if (mode === 'range' && rangeParsed) {
+									const start = rangeParsed.start;
+									const end = rangeParsed.end || rangeAnchor || '';
+									if (start && end) {
+										inRange = isISOInRange(cell.iso, start, end);
+										rangeEdge = cell.iso === start || cell.iso === end;
+										selected = rangeEdge;
+									} else if (start) selected = cell.iso === start;
+								}
+								return { selected, inRange, rangeEdge };
+							})()}
+							<td data-slot="calendar-day">
+								<button
+									type="button"
+									tabindex={isFocus ? 0 : -1}
+									aria-selected={selection.selected || selection.inRange}
+									aria-current={isToday ? 'date' : undefined}
+									aria-disabled={disabled || undefined}
+									{disabled}
+									class={[
+										'wash-calendar__day',
+										!cell.inMonth && 'wash-calendar__day--outside',
+										isToday && !selection.selected && 'wash-calendar__day--today',
+										selection.inRange &&
+											!selection.rangeEdge &&
+											'wash-calendar__day--in-range',
+										selection.selected && 'wash-calendar__day--selected',
+										disabled && 'wash-calendar__day--disabled',
+										meta?.className
+									]
+										.filter(Boolean)
+										.join(' ')}
+									onclick={() => selectDay(cell.iso, cell.date)}
+									onfocus={() => {
+										focusISO = cell.iso;
+									}}
+								>
+									<span>{cell.day}</span>
+									{#if marked}
+										<span class="wash-calendar__mark" aria-hidden="true"></span>
+									{/if}
+								</button>
+							</td>
+						{/if}
+					{/each}
+				</tr>
+			{/each}
+		</tbody>
+	</table>
 	</div>
 
 	{#if withTime}

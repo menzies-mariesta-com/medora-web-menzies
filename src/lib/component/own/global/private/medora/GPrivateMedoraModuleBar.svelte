@@ -694,7 +694,7 @@ import type {
 		<div
 			bind:this={moduleStripEl}
 			data-module-bar-scroll
-			class="menzies-module-bar-scroll flex min-w-0 w-full flex-nowrap items-center gap-3 overflow-x-auto overflow-y-hidden overscroll-x-contain"
+			class="flex min-w-0 w-full flex-nowrap items-center gap-3 overflow-x-auto overflow-y-hidden overscroll-x-contain"
 			onscroll={onModuleStripScroll}
 		>
 			{#each orderedModuleList as m (m.id)}

@@ -243,9 +243,7 @@
 		<WashCalendar
 			mode="single"
 			bind:value={selectedDate}
-			showOutsideDays
 			aria-label="Appointment schedule month"
-			className="w-full !max-w-none"
 			onChange={handleCalendarChange}
 		/>
 	</WashCardBody>
