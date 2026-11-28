@@ -86,19 +86,6 @@ details.dropdown:not([open]) > .dropdown-content {
 	min-width: 0;
 }
 
-/* Module bar: keep horizontal scroll, hide the scrollbar so it doesn’t
- * sit under the module buttons and steal hover on the way to the menu. */
-.menzies-module-bar-scroll {
-	scrollbar-width: none;
-	-ms-overflow-style: none;
-}
-
-.menzies-module-bar-scroll::-webkit-scrollbar {
-	display: none;
-	width: 0;
-	height: 0;
-}
-
 /*
  * Module page hover menu: Daisy `.menu` uses grid + auto-flow; with max-height
  * it spills into horizontal columns / scroll. Force one vertical column.
@@ -160,8 +147,6 @@ details.dropdown:not([open]) > .dropdown-content {
 	flex-wrap: nowrap !important;
 	overflow-x: auto;
 	overflow-y: hidden;
-	-webkit-overflow-scrolling: touch;
-	scrollbar-width: thin;
 	max-width: 100%;
 	min-width: 0;
 	/* Room for active tab underline (was clipped by overflow-y). */

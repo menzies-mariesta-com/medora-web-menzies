@@ -3,7 +3,8 @@
 	import WashAlert from '$lib/component/wash/alert/WashAlert.svelte';
 	import WashCard from '$lib/component/wash/card/WashCard.svelte';
 	import WashCardBody from '$lib/component/wash/card/body/WashCardBody.svelte';
-	import WashDatePicker from '$lib/component/wash/datepicker/WashDatePicker.svelte';
+	import WashCalendar from '$lib/component/wash/calendar/WashCalendar.svelte';
+	import { parseRangeValue } from '$lib/util/wash-calendar-date.util';
 	import MenziesTable, {
 		type MenziesTableColumn
 	} from '$lib/component/own/library/menzies/table/MenziesTable.svelte';
@@ -53,18 +54,18 @@
 	let columnFilters = $state<Record<string, string>>({});
 	let filterDebounceTimeout: ReturnType<typeof setTimeout> | null = null;
 
-	let filterDateFrom = $state('');
-	let filterDateTo = $state('');
+	let filterDateRange = $state('');
 
-	function isIsoDateRangeInvalid(from: string, to: string): boolean {
-		const f = from.trim();
-		const t = to.trim();
-		if (!f || !t) return false;
-		return f > t;
-	}
+	const rangeParsed = $derived(parseRangeValue(filterDateRange.trim()));
+	const filterDateFrom = $derived(rangeParsed.start ?? '');
+	const filterDateTo = $derived(rangeParsed.end ?? '');
 
 	const dateRangeInvalid = $derived(
-		isIsoDateRangeInvalid(filterDateFrom, filterDateTo)
+		Boolean(
+			rangeParsed.start &&
+				rangeParsed.end &&
+				rangeParsed.start > rangeParsed.end
+		)
 	);
 
 	function buildApiUrl(exportLimit?: number): string {
@@ -137,8 +138,7 @@
 
 	$effect(() => {
 		void hospitalId;
-		void filterDateFrom;
-		void filterDateTo;
+		void filterDateRange;
 		let cancelled = false;
 		const ac = new AbortController();
 		untrack(() => {
@@ -306,27 +306,16 @@
 
 <WashCard className="mb-4">
 	<WashCardBody>
-		<div class="flex flex-wrap items-end gap-4">
-			<div>
-				<label class="text-xs opacity-80" for="a11y-page-8353c1">{m.inv_report_filter_date_from()}</label>
-				<WashDatePicker
-					className="mt-1 w-full min-w-[10rem]"
-					triggerClassName={dateRangeInvalid ? 'input-error' : ''}
-					max={filterDateTo.trim() || undefined}
-					bind:value={filterDateFrom}
-					size="sm"
-					aria-label={m.inv_report_filter_date_from()} id="a11y-page-8353c1" />
-			</div>
-			<div>
-				<label class="text-xs opacity-80" for="a11y-page-4f2350">{m.inv_report_filter_date_to()}</label>
-				<WashDatePicker
-					className="mt-1 w-full min-w-[10rem]"
-					triggerClassName={dateRangeInvalid ? 'input-error' : ''}
-					min={filterDateFrom.trim() || undefined}
-					bind:value={filterDateTo}
-					size="sm"
-					aria-label={m.inv_report_filter_date_to()} id="a11y-page-4f2350" />
-			</div>
+		<div class="flex max-w-md flex-col gap-2">
+			<span class="text-xs opacity-80" id="a11y-page-movement-range-label">
+				{m.inv_report_filter_date_from()} / {m.inv_report_filter_date_to()}
+			</span>
+			<WashCalendar
+				mode="range"
+				bind:value={filterDateRange}
+				aria-labelledby="a11y-page-movement-range-label"
+				aria-label="{m.inv_report_filter_date_from()} / {m.inv_report_filter_date_to()}"
+			/>
 		</div>
 		{#if dateRangeInvalid}
 			<p class="mt-2 text-sm text-error" role="alert">

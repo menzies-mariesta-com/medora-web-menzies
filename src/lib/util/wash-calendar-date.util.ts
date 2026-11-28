@@ -109,6 +109,60 @@ export function fromHour12(hour12: number, period: 'AM' | 'PM'): number {
 	return period === 'PM' ? h + 12 : h;
 }
 
+/** Locale-aware single-day label for date picker trigger (match Design). */
+export function formatDisplayDate(iso: string, locale?: string): string {
+	if (!iso) return '';
+	const day = toISODateFromDateTime(iso) || iso;
+	const parsed = parseISODate(day);
+	if (!parsed) return iso;
+	try {
+		return parsed.toLocaleDateString(locale, {
+			month: 'short',
+			day: 'numeric',
+			year: 'numeric'
+		});
+	} catch {
+		return day;
+	}
+}
+
+/** Locale-aware range label for date-range picker trigger (`start/end` or partial start). */
+export function formatDisplayRange(value: string, locale?: string): string {
+	const raw = value.trim();
+	if (!raw) return '';
+	if (!raw.includes('/')) {
+		return formatDisplayDate(raw, locale);
+	}
+	const { start, end } = parseRangeValue(raw);
+	if (start && end) {
+		return `${formatDisplayDate(start, locale)} – ${formatDisplayDate(end, locale)}`;
+	}
+	return formatDisplayDate(start || end, locale);
+}
+
+/** Locale-aware datetime label for datetime picker trigger (match Design). */
+export function formatDateTimeDisplay(value: string, locale?: string): string {
+	if (!value) return '';
+	const { date, time } = parseDateTimeLocal(value);
+	if (!date) return value;
+	const parsed = parseISODate(date);
+	const datePart = parsed
+		? parsed.toLocaleDateString(locale, {
+				month: 'short',
+				day: 'numeric',
+				year: 'numeric'
+			})
+		: date;
+	const t = normalizeTime(time);
+	if (!t) return datePart;
+	const [hh, mm] = t.split(':');
+	const h = Number(hh);
+	const m = Number(mm);
+	if (Number.isNaN(h) || Number.isNaN(m)) return `${datePart} · ${t}`;
+	const period = h >= 12 ? 'PM' : 'AM';
+	return `${datePart} · ${h % 12 === 0 ? 12 : h % 12}:${String(m).padStart(2, '0')} ${period}`;
+}
+
 /** Locale-aware display with seconds, e.g. `10:40:05 AM`. */
 export function formatTimeDisplay(time: string, locale?: string): string {
 	const { hour24, minute, second } = splitTimeParts(time);

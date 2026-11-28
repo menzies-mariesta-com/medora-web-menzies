@@ -109,7 +109,6 @@
 		<WashDatePicker
 			bind:value={draft.expiryDate}
 			disabled={itemLocked}
-			className="w-full"
 			aria-label={m.inv_stock_col_expiry()} id="a11y-grnlinereceiptfields-7b2f69" />
 	</div>
 	<div>
