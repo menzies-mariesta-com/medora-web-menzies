@@ -1,4 +1,6 @@
 <script lang="ts">
+import WashDataLoading from '$lib/component/wash/loading/WashDataLoading.svelte';
+
 	import type { Snippet } from 'svelte';
 	import WashButton from '$lib/component/wash/button/WashButton.svelte';
 	import LucideDownload from '$lib/component/own/library/lucide/LucideDownload.svelte';
@@ -346,7 +348,7 @@
 					class="pointer-events-none absolute inset-0 z-10 flex items-center justify-center rounded-box bg-base-100/60"
 					role="status"
 				>
-					<span class="loading loading-spinner loading-md"></span>
+					<WashDataLoading />
 				</div>
 			{/if}
 			<div

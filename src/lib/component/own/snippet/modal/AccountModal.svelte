@@ -1,4 +1,6 @@
 <script lang="ts">
+import WashDataLoading from '$lib/component/wash/loading/WashDataLoading.svelte';
+
 	import { invalidateAll } from '$app/navigation';
 	import { page } from '$app/state';
 	import WashDialog from '$lib/component/wash/dialog/WashDialog.svelte';
@@ -743,16 +745,10 @@
 		{#if screen === 'settings'}
 			<div class="flex flex-col gap-4">
 				{#if isLoading && !settingsReady}
-					<div class="flex items-center gap-3 py-6">
-						<span class="loading loading-sm loading-spinner"></span>
-						<span class="text-sm text-base-content/70">{m.loading()}</span>
-					</div>
+					<WashDataLoading />
 				{:else}
 					{#if isLoading}
-						<div class="flex items-center gap-3">
-							<span class="loading loading-sm loading-spinner"></span>
-							<span class="text-sm text-base-content/70">{m.loading()}</span>
-						</div>
+						<WashDataLoading />
 					{/if}
 
 				<form onsubmit={handleSubmit}>

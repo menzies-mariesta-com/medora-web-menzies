@@ -30,11 +30,18 @@
 		VisitVisualPayload,
 		VisitVisualVitalRow
 	} from '$lib/model/type/visit-dashboard.type';
+	import { VisitState } from '$lib/state/visit.state.svelte';
+	import { visitIdStrFromUrlOrState } from '$lib/util/medora-visit-scope.util';
 
 	const datetimeUtil = new DateTimeUtil();
 	const lifeCycleUtil = new LifeCycleUtil();
 
-	const visitIdStr = $derived(page.url.searchParams.get('visitId') ?? '');
+	const visitIdStr = $derived(
+		visitIdStrFromUrlOrState(
+			page.url.searchParams.get('visitId'),
+			VisitState.visitId
+		)
+	);
 	const visitId = $derived(parseUuid(visitIdStr) ?? '');
 	const hospitalId = $derived(page.params.hospital_id ?? '');
 

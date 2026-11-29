@@ -5,7 +5,7 @@ docType: workflow
 slug: workflows/inventory-reports
 pageId: 41
 moduleId: 10
-pageUrl: "/medora/home/inventory/reports"
+pageUrl: "/medora/home/reports/inventory"
 generated: false
 captureStatus: complete
 capturedAt: "2026-10-18T04:45:43.268Z"

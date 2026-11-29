@@ -10,6 +10,7 @@
 		toISODate
 	} from '$lib/util/wash-calendar-date.util';
 	import WashCalendar from '$lib/component/wash/calendar/WashCalendar.svelte';
+	import WashDataLoading from '$lib/component/wash/loading/WashDataLoading.svelte';
 	import {
 		dropdownPlacementClassName,
 		measureDropdownPlacement,
@@ -268,7 +269,7 @@
 					<WashCalendar
 						mode="range"
 						bind:value={dateDraft}
-						size="sm"
+						
 						min={dateRangeBounds.min}
 						max={dateRangeBounds.max}
 						bordered={false}
@@ -282,10 +283,7 @@
 
 		<div class="flex items-center gap-2">
 			{#if loading}
-				<span
-					class="loading loading-spinner loading-sm text-primary"
-					aria-hidden="true"
-				></span>
+				<WashDataLoading centered={false} />
 				<span class="sr-only">{msg.hospital_home_loading()}</span>
 			{/if}
 			<button

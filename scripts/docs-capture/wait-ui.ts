@@ -37,9 +37,12 @@ export class DialogNotReadyError extends Error {
 
 const OPEN_DIALOG = 'dialog[open]';
 
+/** In-app fetch (`WashDataLoading` stroke sweep; buttons may use `loading-spinner`). */
+const DATA_LOADING_BUSY = '.wash-data-loading, .loading-spinner';
+
 async function frameLooksReady(frame: Frame): Promise<boolean> {
 	return frame.evaluate(() => {
-		if (document.querySelectorAll('.loading-spinner').length > 0) return false;
+		if (document.querySelectorAll(DATA_LOADING_BUSY).length > 0) return false;
 		const inputs = document.querySelectorAll(
 			'input:not([type="hidden"]), select, textarea'
 		);
@@ -66,7 +69,7 @@ async function waitForIframeDialogContent(
 			await frame.waitForLoadState('domcontentloaded', { timeout: 5_000 }).catch(() => {});
 			await frame.waitForLoadState('networkidle', { timeout: 8_000 }).catch(() => {});
 			await frame
-				.locator('.loading-spinner')
+				.locator(DATA_LOADING_BUSY)
 				.first()
 				.waitFor({ state: 'hidden', timeout: 8_000 })
 				.catch(() => {});
@@ -98,7 +101,7 @@ async function waitForInlineDialogContent(
 	timeoutMs: number
 ): Promise<void> {
 	await dialog
-		.locator('.loading-spinner')
+		.locator(DATA_LOADING_BUSY)
 		.first()
 		.waitFor({ state: 'hidden', timeout: 15_000 })
 		.catch(() => {});
@@ -108,7 +111,7 @@ async function waitForInlineDialogContent(
 			() => {
 				const d = document.querySelector('dialog[open]');
 				if (!d) return false;
-				if (d.querySelector('.loading-spinner')) return false;
+				if (d.querySelector('.wash-data-loading, .loading-spinner')) return false;
 				const inputs = d.querySelectorAll(
 					'input:not([type="hidden"]), select, textarea, button'
 				);
@@ -156,7 +159,7 @@ export async function waitForDialogSettled(
 		.waitFor({ state: 'visible', timeout: timeoutMs })
 		.catch(() => {});
 	await page
-		.locator('.loading-spinner')
+		.locator(DATA_LOADING_BUSY)
 		.first()
 		.waitFor({ state: 'hidden', timeout: 10_000 })
 		.catch(() => {});
@@ -197,8 +200,9 @@ export async function waitForTableSettled(
 	await page
 		.waitForFunction(
 			() =>
-				document.querySelectorAll('.my-main table tbody .loading-spinner').length ===
-				0,
+				document.querySelectorAll(
+					'.my-main table tbody .wash-data-loading, .my-main table tbody .loading-spinner'
+				).length === 0,
 			{ timeout: timeoutMs }
 		)
 		.catch(() => {
@@ -219,7 +223,9 @@ export async function waitForTableSettled(
 		const bodyText = await page.locator('.my-main').first().innerText().catch(() => '');
 		const showingPopulated = tableHasPopulatedSummary(bodyText);
 		const stillLoading =
-			(await page.locator('.my-main table tbody .loading-spinner').count()) > 0;
+			(await page
+				.locator('.my-main table tbody .wash-data-loading, .my-main table tbody .loading-spinner')
+				.count()) > 0;
 
 		if (dataRows >= minRows || showingPopulated) {
 			await page.waitForTimeout(200);

@@ -4,11 +4,14 @@
 
 	let { children, type = 'fadeUp' } = $props<{
 		children?: Snippet;
-		type?: 'fade' | 'fadeUp' | 'scale' | 'stagger';
+		type?: 'fade' | 'fadeUp' | 'scale' | 'stagger' | false;
 	}>();
 </script>
 
-<div use:gsapAnimate={{ type }} class="animate-page-content">
+<div
+	use:gsapAnimate={type === false ? false : { type }}
+	class="animate-page-content"
+>
 	{#if children}
 		{@render children()}
 	{/if}

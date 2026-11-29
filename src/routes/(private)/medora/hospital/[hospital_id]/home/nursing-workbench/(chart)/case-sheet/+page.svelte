@@ -1,4 +1,8 @@
 <script lang="ts">
+import { VisitState } from '$lib/state/visit.state.svelte';
+import WashDataLoading from '$lib/component/wash/loading/WashDataLoading.svelte';
+import { visitIdStrFromUrlOrState } from '$lib/util/medora-visit-scope.util';
+
 	import { parseUuid } from '$lib/util/id.util';
 	import { page } from '$app/state';
 	import WashAlert from '$lib/component/wash/alert/WashAlert.svelte';
@@ -49,7 +53,10 @@
 	};
 
 	const visitIdStr = $derived(
-		page.url.searchParams.get('visitId') ?? ''
+		visitIdStrFromUrlOrState(
+			page.url.searchParams.get('visitId'),
+			VisitState.visitId
+		)
 	);
 	const visitId = $derived(parseUuid(visitIdStr) ?? '');
 	const hospitalId = $derived(
@@ -426,8 +433,7 @@
 				role="status"
 				aria-live="polite"
 			>
-				<span class="loading loading-spinner loading-sm"></span>
-				Loading case sheet…
+				<WashDataLoading  label="Loading case sheet…" />
 			</div>
 		{/if}
 		{#if visitRow}

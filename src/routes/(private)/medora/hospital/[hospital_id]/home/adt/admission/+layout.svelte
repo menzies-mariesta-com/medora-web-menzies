@@ -28,8 +28,8 @@
 	}
 </script>
 
-{#if subPages.length > 0}
-	<div class="adt-subnav-wrapper">
+<div class="adt-subnav-wrapper">
+	{#if subPages.length > 0}
 		<div role="tablist" class="adt-subnav-tabs">
 			{#each subPages as sub (sub.id)}
 				<button
@@ -46,17 +46,13 @@
 				</button>
 			{/each}
 		</div>
-		<div class="adt-subnav-content">
-			{#if children}
-				{@render children()}
-			{/if}
-		</div>
-	</div>
-{:else}
-	{#if children}
-		{@render children()}
 	{/if}
-{/if}
+	<div class="adt-subnav-content">
+		{#if children}
+			{@render children()}
+		{/if}
+	</div>
+</div>
 
 <style>
 	.adt-subnav-wrapper {

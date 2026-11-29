@@ -1,4 +1,6 @@
 <script lang="ts">
+import WashDataLoading from '$lib/component/wash/loading/WashDataLoading.svelte';
+
 	import type { Snippet } from 'svelte';
 	import LucidePlus from '$lib/component/own/library/lucide/LucidePlus.svelte';
 	import LucideRefreshCcw from '$lib/component/own/library/lucide/LucideRefreshCcw.svelte';
@@ -113,7 +115,7 @@
 		</div>
 
 		{#if isLoading}
-			<p class="text-ink-muted text-sm">{m.loading()}</p>
+			<WashDataLoading />
 		{:else if isEmpty}
 			<p class="text-ink-muted py-4 text-center text-sm">{emptyMessage}</p>
 		{:else if children}

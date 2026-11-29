@@ -54,12 +54,12 @@
 		}
 	}
 
-	async function onPdf() {
+	function onPdf() {
 		if (!pdfTitle || pdfColumns.length === 0) return;
 		exporting = true;
 		try {
 			const stamp = new Date().toISOString().slice(0, 10);
-			await downloadInventoryReportPdf({
+			downloadInventoryReportPdf({
 				filename: `${pdfTitle.replace(/\s+/g, '-')}-${stamp}.pdf`,
 				title: pdfTitle,
 				subtitle: pdfSubtitle || undefined,
@@ -100,7 +100,7 @@
 			type="button"
 			className="btn-sm btn-outline"
 			disabled={disabled || exporting}
-			onClick={() => void onPdf()}
+			onClick={onPdf}
 		>
 			{m.inv_report_export_pdf()}
 		</WashButton>

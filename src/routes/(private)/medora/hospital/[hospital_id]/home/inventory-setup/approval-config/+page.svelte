@@ -1,4 +1,6 @@
 <script lang="ts">
+import WashDataLoading from '$lib/component/wash/loading/WashDataLoading.svelte';
+
 	import { page } from '$app/state';
 	import WashButton from '$lib/component/wash/button/WashButton.svelte';
 	import WashTable from '$lib/component/wash/table/WashTable.svelte';
@@ -270,8 +272,7 @@
 					</p>
 				{:else if matrixLoading}
 					<div class="flex justify-center p-10">
-						<span class="loading loading-spinner loading-lg text-primary"
-						></span>
+						<WashDataLoading />
 					</div>
 				{:else if loadError}
 					<p class="text-error p-4 text-sm">{loadError}</p>

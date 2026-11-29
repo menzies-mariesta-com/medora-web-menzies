@@ -18,12 +18,19 @@
 	import { m } from '$lib/paraglide/messages';
 	import { PageActionEnum } from '$lib/model/enum/page-action.enum';
 	import { can } from '$lib/state/page-permission.state.svelte';
+	import { VisitState } from '$lib/state/visit.state.svelte';
+	import { visitIdStrFromUrlOrState } from '$lib/util/medora-visit-scope.util';
 
 	const msg = m as Record<string, (inputs?: object) => string>;
 	const toastService = new ToastService();
 
 	const hospitalId = $derived(page.params.hospital_id ?? '');
-	const visitId = $derived(page.url.searchParams.get('visitId') ?? '');
+	const visitId = $derived(
+		visitIdStrFromUrlOrState(
+			page.url.searchParams.get('visitId'),
+			VisitState.visitId
+		)
+	);
 	const edApi = $derived(
 		hospitalId ? `/api/medora/hospital/${hospitalId}/home/emergency` : ''
 	);

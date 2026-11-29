@@ -1,4 +1,6 @@
 <script lang="ts">
+import WashDataLoading from '$lib/component/wash/loading/WashDataLoading.svelte';
+
 	import WashButton from '$lib/component/wash/button/WashButton.svelte';
 	import WashInputField from '$lib/component/wash/inputfield/WashInputField.svelte';
 	import SearchSelect from '$lib/component/own/library/menzies/search-select/SearchSelect.svelte';
@@ -359,10 +361,7 @@
 			aria-live="polite"
 		>
 			{#if previewLoading}
-				<span
-					class="loading loading-xs loading-spinner"
-					aria-hidden="true"
-				></span>
+				<WashDataLoading centered={false} />
 			{/if}
 			<span class="font-medium tabular-nums">{unitSalePriceDisplay}</span>
 		</div>

@@ -1,4 +1,6 @@
 <script lang="ts">
+import WashDataLoading from '$lib/component/wash/loading/WashDataLoading.svelte';
+
 	import { resolve } from '$app/paths';
 	import { goto } from '$app/navigation';
 	import { page } from '$app/state';
@@ -471,7 +473,6 @@ const toastService = new ToastService();
 				<div class="no-print ml-auto flex items-center gap-2">
 					<WashTooltip
 						tooltipText={tr(msg.inv_common_print, 'Print')}
-						className=""
 					>
 						<WashButton
 							type="button"
@@ -493,7 +494,7 @@ const toastService = new ToastService();
 				{m.inv_po_approve_need_poId()}
 			</p>
 		{:else if detailLoading && !detail}
-			<p class="text-sm text-base-content/70">{m.loading()}</p>
+			<WashDataLoading />
 		{:else if detail}
 			<div class="mb-6 grid grid-cols-1 gap-4 md:grid-cols-2">
 				<div class="space-y-2 rounded-lg bg-base-200 p-4 text-sm">

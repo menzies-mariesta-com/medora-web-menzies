@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { page } from '$app/state';
+	import { medoraHospitalHome } from '$lib/model/enum/routes.enum';
 	import { m } from '$lib/paraglide/messages';
 
 	const status = $derived(page.status);
@@ -11,6 +12,11 @@
 				? m.error_server()
 				: m.error_generic()
 	);
+	const backHref = $derived.by(() => {
+		const match = page.url.pathname.match(/^\/medora\/hospital\/([^/]+)\//);
+		if (match?.[1]) return medoraHospitalHome(match[1]);
+		return '/';
+	});
 </script>
 
 <div class="my-app">
@@ -21,6 +27,8 @@
 			<span class="my-ft-h1-display block">{headline}</span>
 			<p class="text-ink-muted mt-4 max-w-md text-base">{description}</p>
 		</div>
-		<a href="/" class="btn btn-primary cursor-pointer">{m.error_page_back_home()}</a>
+		<a href={backHref} class="btn btn-primary cursor-pointer"
+			>{m.error_page_back_home()}</a
+		>
 	</div>
 </div>

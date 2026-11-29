@@ -8,6 +8,7 @@
 	import WashAlert from '$lib/component/wash/alert/WashAlert.svelte';
 	import WashIndicator from '$lib/component/wash/indicator/WashIndicator.svelte';
 	import WashIndicatorItem from '$lib/component/wash/indicator/item/WashIndicatorItem.svelte';
+	import WashDataLoading from '$lib/component/wash/loading/WashDataLoading.svelte';
 
 	import LucideBell from '$lib/component/own/library/lucide/LucideBell.svelte';
 
@@ -305,7 +306,7 @@
 
 		<div class="flex flex-col gap-3">
 			{#if modalLoading}
-				<div class="text-sm text-base-content/60">Loading...</div>
+				<WashDataLoading />
 			{:else if modalItems.length === 0}
 				<WashAlert
 					type={StatusColorEnum.INFO}

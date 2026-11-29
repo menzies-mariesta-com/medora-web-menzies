@@ -5,10 +5,17 @@
 	import WashTextarea from '$lib/component/wash/textarea/WashTextarea.svelte';
 	import type { NursingCarePlanInstanceRow } from '$lib/model/type/medora/clinical-platform.type';
 	import { m } from '$lib/paraglide/messages';
+	import { VisitState } from '$lib/state/visit.state.svelte';
+	import { parsedVisitIdFromUrlOrState } from '$lib/util/medora-visit-scope.util';
 
 	const msg = m as Record<string, (inputs?: object) => string>;
 	const hospitalId = $derived(page.params.hospital_id ?? '');
-	const visitId = $derived(parseUuid(page.url.searchParams.get('visitId') ?? '') ?? '');
+	const visitId = $derived(
+		parsedVisitIdFromUrlOrState(
+			page.url.searchParams.get('visitId'),
+			VisitState.visitId
+		)
+	);
 	const api = $derived(
 		hospitalId
 			? `/api/medora/hospital/${hospitalId}/home/nursing-workbench/care-plan`

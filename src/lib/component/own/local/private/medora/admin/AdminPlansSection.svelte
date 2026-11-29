@@ -1,4 +1,6 @@
 <script lang="ts">
+import WashDataLoading from '$lib/component/wash/loading/WashDataLoading.svelte';
+
 	import { AdminPageKeyEnum } from '$lib/model/enum/db-link';
 	import {
 		OwnerEntitlementPhaseEnum,
@@ -204,7 +206,7 @@
 
 {#if loading}
 	<div class="flex justify-center py-12">
-		<span class="loading loading-spinner loading-md text-primary"></span>
+		<WashDataLoading />
 	</div>
 {:else if tab === 'pending'}
 	<div class="overflow-x-auto rounded-box border border-base-300">

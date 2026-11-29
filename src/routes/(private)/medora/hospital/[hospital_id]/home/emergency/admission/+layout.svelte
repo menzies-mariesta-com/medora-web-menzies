@@ -33,8 +33,8 @@
 	}
 </script>
 
-{#if subPages.length > 0}
-	<div class="ed-subnav-wrapper">
+<div class="ed-subnav-wrapper">
+	{#if subPages.length > 0}
 		<div role="tablist" class="ed-subnav-tabs">
 			{#each subPages as sub (sub.id)}
 				<button
@@ -51,17 +51,13 @@
 				</button>
 			{/each}
 		</div>
-		<div class="ed-subnav-content">
-			{#if children}
-				{@render children()}
-			{/if}
-		</div>
-	</div>
-{:else}
-	{#if children}
-		{@render children()}
 	{/if}
-{/if}
+	<div class="ed-subnav-content">
+		{#if children}
+			{@render children()}
+		{/if}
+	</div>
+</div>
 
 <style>
 	.ed-subnav-wrapper {

@@ -1,4 +1,6 @@
 <script lang="ts">
+import WashDataLoading from '$lib/component/wash/loading/WashDataLoading.svelte';
+
 	import { page } from '$app/state';
 	import WashButton from '$lib/component/wash/button/WashButton.svelte';
 	import ClinicalFormRenderer from '$lib/component/own/local/private/medora/clinical-form/ClinicalFormRenderer.svelte';
@@ -10,13 +12,20 @@
 	import { LifeCycleUtil } from '$lib/util/life-cycle.util.svelte';
 	import { PageActionEnum } from '$lib/model/enum/page-action.enum';
 	import { can } from '$lib/state/page-permission.state.svelte';
+	import { VisitState } from '$lib/state/visit.state.svelte';
+	import { visitIdStrFromUrlOrState } from '$lib/util/medora-visit-scope.util';
 
 	const msg = m as Record<string, (inputs?: object) => string>;
 	const lifeCycle = new LifeCycleUtil();
 	const toastService = new ToastService();
 
 	const hospitalId = $derived(page.params.hospital_id ?? '');
-	const visitId = $derived(page.url.searchParams.get('visitId') ?? '');
+	const visitId = $derived(
+		visitIdStrFromUrlOrState(
+			page.url.searchParams.get('visitId'),
+			VisitState.visitId
+		)
+	);
 	const formApi = $derived(
 		hospitalId ? `/api/medora/hospital/${hospitalId}/home/clinical-form` : ''
 	);
@@ -91,7 +100,7 @@
 				'Select a visit from the bar above to document MLC.'}
 		</p>
 	{:else if loading}
-		<p class="text-sm">{m.loading?.() ?? 'Loading…'}</p>
+		<WashDataLoading />
 	{:else if !schema}
 		<p class="text-warning text-sm">
 			{msg.ed_reg_mlc_missing_template?.() ?? 'MLC template not available.'}

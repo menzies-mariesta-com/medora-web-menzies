@@ -570,7 +570,7 @@ async function dispatchStoreScopedStockAlerts(params: {
 		await listActiveStockAlertRecipientSubscriptions(hospitalId);
 	if (recipients.length === 0) return;
 
-	const base = `/medora/hospital/${hospitalId}/home/inventory/reports`;
+	const base = `/medora/hospital/${hospitalId}/home/reports/inventory`;
 
 	for (const r of recipients) {
 		const sid = r.storeId;

@@ -1,0 +1,36 @@
+---
+description: Standard in-app data loading UI (Wash loading-ring); not app bootstrap or route transitions
+alwaysApply: true
+---
+
+# Data loading UI (`WashDataLoading`)
+
+Use **`WashDataLoading`** (`$lib/component/wash/loading/WashDataLoading.svelte`) for every **in-app async / fetch** waiting state.
+
+## Canonical look (required)
+
+- **One row:** Wash **stroke sweep** indicator + label on the **same horizontal line** (never stack above text).
+- **Centered** in the available area (`centered={true}`, default): tables, panels, modals, empty states, `MenziesTable` loading row.
+- **Default size:** `md`; default label: `m.loading()`.
+- **`centered={false}`** only inside **buttons**, compact inputs, or tight toolbar chips (still one row + label).
+
+```svelte
+<WashDataLoading />
+<WashDataLoading label="Loading visit…" />
+<WashDataLoading centered={false} />
+```
+
+## Do not use for
+
+- App bootstrap loader (`medora-app-bootstrap-loader`)
+- `WashButton` `loading` prop (button adapter keeps its own spinner)
+
+## Forbidden
+
+- Custom `layout` / `stack` / ring-only (`showLabel={false}`) for data loading
+- Raw `loading-spinner` except `WashButton.svelte`
+- Text-only loading without `WashDataLoading`
+
+## CI
+
+`pnpm run check:wash-data-loading`

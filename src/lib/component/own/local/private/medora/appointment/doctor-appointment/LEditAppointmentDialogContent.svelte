@@ -1,4 +1,6 @@
 <script lang="ts">
+import WashDataLoading from '$lib/component/wash/loading/WashDataLoading.svelte';
+
 	import type { DialogSlotProps } from '$lib/model/interface/dialog.interface';
 	import WashInputField from '$lib/component/wash/inputfield/WashInputField.svelte';
 	import SearchSelect from '$lib/component/own/library/menzies/search-select/SearchSelect.svelte';
@@ -786,7 +788,7 @@
 </script>
 
 {#if !loaded}
-	<p class="text-base-content/70">Loading…</p>
+	<WashDataLoading />
 {:else if appointmentId == null}
 	<p class="text-base-content/70">No appointment selected.</p>
 {:else}

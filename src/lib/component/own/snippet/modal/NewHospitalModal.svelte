@@ -1,4 +1,6 @@
 <script lang="ts">
+import WashDataLoading from '$lib/component/wash/loading/WashDataLoading.svelte';
+
 	import type { DialogSlotProps } from '$lib/model/interface/dialog.interface';
 	import MenziesPhoneField from '$lib/component/own/library/menzies/phone/MenziesPhoneField.svelte';
 	import SearchSelect from '$lib/component/own/library/menzies/search-select/SearchSelect.svelte';
@@ -490,7 +492,7 @@
 
 {#if isLoading}
 	<div class="flex items-center justify-center py-8">
-		<span class="loading loading-lg loading-spinner"></span>
+		<WashDataLoading />
 	</div>
 {:else}
 	<form onsubmit={handleSubmit} class="flex min-h-0 flex-1 flex-col">
@@ -758,7 +760,7 @@
 									: msg.hospital_logo_choose()}
 							>
 								{#if logoUploading}
-									<span class="loading loading-spinner loading-sm"></span>
+									<WashDataLoading centered={false} />
 								{:else if logoDisplayUrl}
 									<img
 										src={logoDisplayUrl}

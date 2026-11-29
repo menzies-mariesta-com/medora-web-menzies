@@ -51,17 +51,17 @@ function inventoryProbes(wardStoreId: number): { label: string; apiPath: string;
 	},
 	{
 		label: 'inventory-reports-low-stock',
-		apiPath: `/api/medora/hospital/${DEFAULT_HOSPITAL_ID}/home/inventory/reports/low-stock?limit=50`,
+		apiPath: `/api/medora/hospital/${DEFAULT_HOSPITAL_ID}/home/reports/inventory/low-stock?limit=50`,
 		minRows: 1
 	},
 	{
 		label: 'inventory-reports-expired',
-		apiPath: `/api/medora/hospital/${DEFAULT_HOSPITAL_ID}/home/inventory/reports/expired?limit=50&mode=expired`,
+		apiPath: `/api/medora/hospital/${DEFAULT_HOSPITAL_ID}/home/reports/inventory/expired?limit=50&mode=expired`,
 		minRows: 1
 	},
 	{
 		label: 'inventory-reports-movement',
-		apiPath: `/api/medora/hospital/${DEFAULT_HOSPITAL_ID}/home/inventory/reports/movement?limit=50`,
+		apiPath: `/api/medora/hospital/${DEFAULT_HOSPITAL_ID}/home/reports/inventory/movement?limit=50`,
 		minRows: 1
 	}
 ];

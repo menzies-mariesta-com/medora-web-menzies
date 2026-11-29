@@ -26,7 +26,11 @@ export async function detectPageArchetype(page: Page): Promise<PageArchetype> {
 	const hasTable = (await page.locator(`${WORK_AREA} table`).count()) > 0;
 	if (hasTable) {
 		const loading =
-			(await page.locator(`${WORK_AREA} table tbody .loading-spinner`).count()) > 0;
+			(await page
+				.locator(
+					`${WORK_AREA} table tbody .wash-data-loading, ${WORK_AREA} table tbody .loading-spinner`
+				)
+				.count()) > 0;
 		const hasThead = (await page.locator(`${WORK_AREA} table thead`).count()) > 0;
 		const bodyText = await page.locator(WORK_AREA).first().innerText().catch(() => '');
 		const showingPopulated = /Showing \d+-\d+ of [1-9]\d*/.test(bodyText);

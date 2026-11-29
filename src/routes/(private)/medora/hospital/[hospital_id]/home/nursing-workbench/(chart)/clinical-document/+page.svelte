@@ -1,4 +1,8 @@
 <script lang="ts">
+import { VisitState } from '$lib/state/visit.state.svelte';
+import WashDataLoading from '$lib/component/wash/loading/WashDataLoading.svelte';
+import { visitIdStrFromUrlOrState } from '$lib/util/medora-visit-scope.util';
+
 	import { parseUuid } from '$lib/util/id.util';
 	import { page } from '$app/state';
 	import WashCard from '$lib/component/wash/card/WashCard.svelte';
@@ -30,7 +34,10 @@
 	const lifeCycleUtil = new LifeCycleUtil();
 
 	const visitIdStr = $derived(
-		page.url.searchParams.get('visitId') ?? ''
+		visitIdStrFromUrlOrState(
+			page.url.searchParams.get('visitId'),
+			VisitState.visitId
+		)
 	);
 	const visitId = $derived(parseUuid(visitIdStr) ?? '');
 	const hospitalId = $derived(
@@ -263,7 +270,7 @@
 	<div class="flex shrink-0 items-center gap-1">
 		<WashButton
 			type="button"
-			size="sm"
+			
 			className="btn-outline {accentClass}"
 			onClick={() => saveDocument(doc)}
 			disabled={!canAct}
@@ -361,10 +368,7 @@
 			aria-live="polite"
 			aria-label="Preparing print"
 		>
-			<div class="flex flex-col items-center gap-4">
-				<span class="loading loading-spinner loading-lg text-primary"></span>
-				<span class="text-sm font-medium">Preparing print…</span>
-			</div>
+			<WashDataLoading  label="Preparing print…"  />
 		</div>
 	{/if}
 	{#if !visitId}
@@ -389,8 +393,7 @@
 				<div
 					class="no-print col-span-full flex items-center gap-2 text-sm text-base-content/70"
 				>
-					<span class="loading loading-spinner loading-sm"></span>
-					Loading documents…
+					<WashDataLoading  label="Loading documents…" />
 				</div>
 			{/if}
 			{@render documentCard(

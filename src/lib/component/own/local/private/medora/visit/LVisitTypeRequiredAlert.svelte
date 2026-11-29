@@ -1,4 +1,6 @@
 <script lang="ts">
+import WashDataLoading from '$lib/component/wash/loading/WashDataLoading.svelte';
+
 	import { parseUuid } from '$lib/util/id.util';
 	import type { Snippet } from 'svelte';
 	import WashAlert from '$lib/component/wash/alert/WashAlert.svelte';
@@ -75,10 +77,7 @@
 </script>
 
 {#if phase.kind === 'loading'}
-	<div class="mb-3 flex items-center gap-2 text-sm opacity-70">
-		<span class="loading loading-spinner loading-sm" aria-hidden="true"></span>
-		<span>{msg.loading?.() ?? 'Loading…'}</span>
-	</div>
+	<WashDataLoading />
 {:else if phase.kind === 'error'}
 	<div class="mb-3 flex flex-col gap-2 sm:flex-row sm:items-start">
 		<WashAlert
@@ -88,7 +87,7 @@
 			detail={phase.message}
 			className="z-0 min-w-0 flex-1"
 		/>
-		<WashButton type="button" tone="secondary" size="sm" onclick={onRetry}>
+		<WashButton type="button" tone="secondary"  onclick={onRetry}>
 			{msg.visit_gate_retry?.() ?? 'Retry'}
 		</WashButton>
 	</div>

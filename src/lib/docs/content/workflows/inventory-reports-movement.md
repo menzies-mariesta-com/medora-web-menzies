@@ -5,7 +5,7 @@ docType: workflow
 slug: workflows/inventory-reports-movement
 pageId: 410003
 moduleId: 10
-pageUrl: "/medora/home/inventory/reports/movement"
+pageUrl: "/medora/home/reports/inventory/movement"
 generated: false
 captureStatus: complete
 capturedAt: "2026-10-18T04:48:29.049Z"

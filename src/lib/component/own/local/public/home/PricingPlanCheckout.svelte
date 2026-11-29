@@ -1,4 +1,6 @@
 <script lang="ts">
+import WashDataLoading from '$lib/component/wash/loading/WashDataLoading.svelte';
+
 	import WashSelect from '$lib/component/wash/select/WashSelect.svelte';
 	import LucideCheck from '$lib/component/own/library/lucide/LucideCheck.svelte';
 	import LucideShieldCheck from '$lib/component/own/library/lucide/LucideShieldCheck.svelte';
@@ -378,8 +380,10 @@
 									onclick={sendOtp}
 								>
 									{#if sendingOtp}
-										<span class="loading loading-spinner loading-sm" aria-hidden="true"></span>
-										<span>{msg.pricing_trial_send_otp()}…</span>
+										<WashDataLoading
+											centered={false}
+											label={`${msg.pricing_trial_send_otp()}…`}
+										/>
 									{:else}
 										{msg.pricing_trial_send_otp()}
 									{/if}

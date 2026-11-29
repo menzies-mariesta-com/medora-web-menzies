@@ -1,4 +1,6 @@
 <script lang="ts">
+import WashDataLoading from '$lib/component/wash/loading/WashDataLoading.svelte';
+
 	import WashDialog from '$lib/component/wash/dialog/WashDialog.svelte';
 	import WashDialogFooter from '$lib/component/wash/dialog/WashDialogFooter.svelte';
 	import WashButton from '$lib/component/wash/button/WashButton.svelte';
@@ -362,7 +364,7 @@
 >
 	{#if !loaded}
 		<div class="min-h-0 flex-1 overflow-y-auto">
-			<p class="py-4 text-base-content/70">Loading…</p>
+			<WashDataLoading />
 		</div>
 	{:else}
 		<div class="min-h-0 flex-1 overflow-y-auto">

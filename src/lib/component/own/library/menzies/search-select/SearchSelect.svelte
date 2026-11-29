@@ -1,4 +1,6 @@
 <script lang="ts">
+import WashDataLoading from '$lib/component/wash/loading/WashDataLoading.svelte';
+
 	/**
 	 * Menzies Design Auto Aware Dropdown 02 · Search select (Wash UI 1.2.0).
 	 * Viewport flip / end-align via `measureDropdownPlacement`; Medora extensions:
@@ -511,7 +513,7 @@
 				tabindex="-1"
 			>
 				{#if showLoadingOnly}
-					<li class="px-3 py-2 text-sm text-ink-muted">Loading…</li>
+					<li class="px-3 py-2"><WashDataLoading /></li>
 				{:else if filtered.length === 0}
 					<li class="px-3 py-2 text-sm text-ink-muted">
 						{isAsync && filter.length < minSearchLength

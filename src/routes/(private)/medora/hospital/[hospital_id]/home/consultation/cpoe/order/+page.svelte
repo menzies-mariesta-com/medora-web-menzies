@@ -1,4 +1,6 @@
 <script lang="ts">
+import { VisitState } from '$lib/state/visit.state.svelte';
+import { visitIdStrFromUrlOrState } from '$lib/util/medora-visit-scope.util';
 	import { parseUuid } from '$lib/util/id.util';
 	import { page } from '$app/state';
 	import { StatusColorEnum } from '$lib/model/enum/color.enum';
@@ -45,7 +47,10 @@
 	const msg = m as Record<string, (inputs?: object) => string>;
 
 	const visitIdStr = $derived(
-		page.url.searchParams.get('visitId') ?? ''
+		visitIdStrFromUrlOrState(
+			page.url.searchParams.get('visitId'),
+			VisitState.visitId
+		)
 	);
 	const visitId = $derived(parseUuid(visitIdStr) ?? '');
 	const hospitalId = $derived(

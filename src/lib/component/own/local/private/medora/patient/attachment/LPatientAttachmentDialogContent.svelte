@@ -1,4 +1,6 @@
 <script lang="ts">
+import WashDataLoading from '$lib/component/wash/loading/WashDataLoading.svelte';
+
 	import type { DialogSlotProps } from '$lib/model/interface/dialog.interface';
 	import { PatientAttachmentDialogState } from '$lib/state/patient-attachment.dialog.state.svelte';
 	import WashAlert from '$lib/component/wash/alert/WashAlert.svelte';
@@ -575,12 +577,7 @@
 					</WashCard>
 				{/if}
 				{#if isLoadingExisting}
-					<div class="flex items-center gap-3 py-6">
-						<span class="loading loading-spinner loading-md text-primary"></span>
-						<span class="text-sm text-base-content/80"
-							>Loading attachments…</span
-						>
-					</div>
+					<WashDataLoading label="Loading attachments…" />
 				{:else if existingAttachments.length === 0 && viewOnly}
 					<WashAlert
 						type={StatusColorEnum.INFO}

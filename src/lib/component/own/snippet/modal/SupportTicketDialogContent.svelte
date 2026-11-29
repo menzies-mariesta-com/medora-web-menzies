@@ -1,4 +1,6 @@
 <script lang="ts">
+import WashDataLoading from '$lib/component/wash/loading/WashDataLoading.svelte';
+
 	import { page } from '$app/state';
 	import WashButton from '$lib/component/wash/button/WashButton.svelte';
 	import WashDialogFooter from '$lib/component/wash/dialog/WashDialogFooter.svelte';
@@ -494,7 +496,7 @@
 				<div class="min-h-0 flex-1 overflow-auto {TableEnum.HEIGHT}">
 					{#if isLoadingList && !listResult}
 						<div class="flex justify-center py-12">
-							<span class="loading loading-spinner loading-lg"></span>
+							<WashDataLoading />
 						</div>
 					{:else}
 						<MenziesTable
@@ -524,7 +526,7 @@
 			>
 				{#if isLoadingDetail}
 					<div class="flex flex-1 items-center justify-center">
-						<span class="loading loading-spinner loading-md"></span>
+						<WashDataLoading />
 					</div>
 				{:else if !detail}
 					<p class="text-base-content/70">

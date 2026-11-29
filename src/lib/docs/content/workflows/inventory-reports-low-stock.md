@@ -5,7 +5,7 @@ docType: workflow
 slug: workflows/inventory-reports-low-stock
 pageId: 410001
 moduleId: 10
-pageUrl: "/medora/home/inventory/reports/low-stock"
+pageUrl: "/medora/home/reports/inventory/low-stock"
 generated: false
 captureStatus: complete
 capturedAt: "2026-10-18T04:46:38.236Z"

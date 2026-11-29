@@ -1,4 +1,6 @@
 <script lang="ts">
+import WashDataLoading from '$lib/component/wash/loading/WashDataLoading.svelte';
+
 	import LucideChevronLeft from '$lib/component/own/library/lucide/LucideChevronLeft.svelte';
 	import LucideChevronRight from '$lib/component/own/library/lucide/LucideChevronRight.svelte';
 	import LucideChevronsLeft from '$lib/component/own/library/lucide/LucideChevronsLeft.svelte';
@@ -190,7 +192,7 @@
 			>
 				{#if isLoading}
 					<li class="disabled">
-						<span class="text-ink-muted justify-center">{m.loading()}</span>
+						<WashDataLoading />
 					</li>
 				{:else if chiefComplaintEntries.length === 0}
 					<li class="disabled">
@@ -412,7 +414,7 @@
 			>
 				{#if isLoading}
 					<li class="disabled">
-						<span class="text-ink-muted justify-center">{m.loading()}</span>
+						<WashDataLoading />
 					</li>
 				{:else if patientConditionEntries.length === 0}
 					<li class="disabled">

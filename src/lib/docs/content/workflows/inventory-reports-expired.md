@@ -5,7 +5,7 @@ docType: workflow
 slug: workflows/inventory-reports-expired
 pageId: 410002
 moduleId: 10
-pageUrl: "/medora/home/inventory/reports/expired"
+pageUrl: "/medora/home/reports/inventory/expired"
 generated: false
 captureStatus: complete
 capturedAt: "2026-10-18T04:47:33.364Z"

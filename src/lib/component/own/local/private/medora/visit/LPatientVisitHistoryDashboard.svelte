@@ -1,4 +1,5 @@
 <script lang="ts">
+import { visitIdStrFromUrlOrState } from '$lib/util/medora-visit-scope.util';
 	import { parseUuid } from '$lib/util/id.util';
 	import { page } from '$app/state';
 	import WashAlert from '$lib/component/wash/alert/WashAlert.svelte';
@@ -68,7 +69,10 @@
 	let mounted = $state(false);
 
 	const visitIdStr = $derived(
-		page.url.searchParams.get('visitId') ?? ''
+		visitIdStrFromUrlOrState(
+			page.url.searchParams.get('visitId'),
+			VisitState.visitId
+		)
 	);
 	const visitId = $derived(parseUuid(visitIdStr) ?? '');
 	const hospitalId = $derived(page.params.hospital_id ?? '');
