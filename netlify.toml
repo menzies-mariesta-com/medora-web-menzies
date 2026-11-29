@@ -19,6 +19,9 @@
 	PNPM_FLAGS = "--version"
 	# Private GitHub Packages (@menzies-mariesta-com/*): set NODE_AUTH_TOKEN in the Netlify UI.
 	# Token is read from .npmrc during npm ci.
+	# Public origins may appear in HTML/email; omit from post-build secrets scan (not DATABASE_URL / SMTP_PASS).
+	SECRETS_SCAN_OMIT_KEYS = "BETTER_AUTH_URL,BETTER_AUTH_BASE_URL,BETTER_AUTH_TRUSTED_ORIGINS,PUBLIC_APP_URL"
+	SECRETS_SCAN_OMIT_PATHS = ".env.example,README.md,.github/workflows/**,docs/**"
 
 [dev]
 	command = "npm run dev"

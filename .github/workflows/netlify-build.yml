@@ -1,11 +1,10 @@
 # Build on GitHub (swap + tuned heap), deploy ./build to Netlify (no Netlify-side build).
+# Production: run manually from Actions → "Netlify production build" on branch `main` (no push trigger).
 # Secrets: NETLIFY_AUTH_TOKEN, NETLIFY_SITE_ID; optional NODE_AUTH_TOKEN for npm ci.
 name: Netlify production build
 
 on:
   workflow_dispatch:
-  push:
-    branches: [netlify]
 
 concurrency:
   group: netlify-production
@@ -21,6 +20,13 @@ jobs:
     timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
+
+      - name: Require main branch
+        run: |
+          if [ "${GITHUB_REF}" != "refs/heads/main" ]; then
+            echo "::error::Production Netlify deploy must use workflow_dispatch on branch main (got ${GITHUB_REF})."
+            exit 1
+          fi
 
       # Standard runners ~7 GiB RAM; Vite/Rollup can exceed that. Swap avoids exit 134/137.
       - name: Add swap for production build
@@ -50,9 +56,10 @@ jobs:
           # Satisfy hooks/auth during prerender (values are not used for deploy secrets).
           DATABASE_URL: postgresql://ci:ci@127.0.0.1:5432/ci?sslmode=disable
           BETTER_AUTH_SECRET: github-actions-ci-build-placeholder-min-32-chars
-          BETTER_AUTH_URL: https://medora-menzies.netlify.app
-          BETTER_AUTH_BASE_URL: https://medora-menzies.netlify.app
-          PUBLIC_APP_URL: https://medora-menzies.netlify.app
+          # Fake origin only for prerender; must not match Netlify secret env values (secrets scan).
+          BETTER_AUTH_URL: https://ci.example.test
+          BETTER_AUTH_BASE_URL: https://ci.example.test
+          PUBLIC_APP_URL: https://ci.example.test
 
       - name: Verify Netlify secrets
         run: |
