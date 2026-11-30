@@ -1,4 +1,6 @@
 <script lang="ts">
+import WashDataLoading from '$lib/component/wash/loading/WashDataLoading.svelte';
+
 	import { resolve } from '$app/paths';
 	import { goto } from '$app/navigation';
 	import { page } from '$app/state';
@@ -210,14 +212,11 @@
 		</WashTooltip>
 		<h1 class="text-lg font-semibold">{m.inv_page_grn_title()}</h1>
 	</div>
-	{#if detailLoading}
-		<span
-			class="loading loading-sm loading-spinner"
-			aria-label="Loading"
-		></span>
-	{/if}
 </div>
 
+{#if detailLoading}
+	<WashDataLoading />
+{:else}
 <div class="mb-3 grid grid-cols-1 gap-2 md:grid-cols-2">
 	<div class="rounded-lg border border-base-300 bg-base-100 p-3">
 		<div class="text-sm text-base-content/60">
@@ -323,3 +322,4 @@
 		showRefreshButton={false}
 	/>
 </div>
+{/if}

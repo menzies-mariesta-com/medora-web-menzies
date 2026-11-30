@@ -33,6 +33,7 @@
 		"check:security-markup": "node scripts/check-security-markup.mjs",
 		"check:tooltip-placement": "node scripts/check-tooltip-placement.mjs",
 		"check:wash-ui": "node scripts/check-wash-ui.mjs",
+		"check:wash-data-loading": "node scripts/check-wash-data-loading.mjs",
 		"check:wash-pages": "node scripts/crawl-medora-pages.mjs",
 		"check:watch": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --watch",
 		"lint": "prettier --check . && eslint .",

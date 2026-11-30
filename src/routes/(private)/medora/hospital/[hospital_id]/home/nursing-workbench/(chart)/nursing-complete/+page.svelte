@@ -1,4 +1,8 @@
 <script lang="ts">
+import { VisitState } from '$lib/state/visit.state.svelte';
+import WashDataLoading from '$lib/component/wash/loading/WashDataLoading.svelte';
+import { visitIdStrFromUrlOrState } from '$lib/util/medora-visit-scope.util';
+
 	import { parseUuid } from '$lib/util/id.util';
 	import { page } from '$app/state';
 	import WashAlert from '$lib/component/wash/alert/WashAlert.svelte';
@@ -56,7 +60,10 @@
 	};
 
 	const visitIdStr = $derived(
-		page.url.searchParams.get('visitId') ?? ''
+		visitIdStrFromUrlOrState(
+			page.url.searchParams.get('visitId'),
+			VisitState.visitId
+		)
 	);
 	const visitId = $derived(parseUuid(visitIdStr) ?? '');
 	const hospitalId = $derived(
@@ -664,12 +671,7 @@
 			aria-live="polite"
 			aria-label="Preparing print and save"
 		>
-			<div class="flex flex-col items-center gap-4">
-				<span class="loading loading-spinner loading-lg text-primary"></span>
-				<span class="text-sm font-medium"
-					>Preparing print and PDF…</span
-				>
-			</div>
+			<WashDataLoading  label="Preparing print and PDF…"  />
 		</div>
 	{/if}
 	{#if !visitId}

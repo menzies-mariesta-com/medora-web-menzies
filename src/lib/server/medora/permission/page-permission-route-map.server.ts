@@ -849,16 +849,104 @@ export const ROUTE_PERMISSION: Record<string, RoutePermission> = {
 		pageUrls: ['/medora/home/inventory/purchase-requisition'],
 		action: PageActionEnum.EDIT
 	},
+	'/reports/billing/daily-revenue': {
+		pageUrls: ['/medora/home/reports/billing/daily-revenue'],
+		actions: { GET: PageActionEnum.VIEW }
+	},
+	'/reports/billing/revenue-by-category': {
+		pageUrls: ['/medora/home/reports/billing/revenue-by-category'],
+		actions: { GET: PageActionEnum.VIEW }
+	},
+	'/reports/billing/discount-analysis': {
+		pageUrls: ['/medora/home/reports/billing/discount-analysis'],
+		actions: { GET: PageActionEnum.VIEW }
+	},
+	'/reports/billing/open-bills': {
+		pageUrls: ['/medora/home/reports/billing/open-bills'],
+		actions: { GET: PageActionEnum.VIEW }
+	},
+	'/reports/billing/collections-aging': {
+		pageUrls: ['/medora/home/reports/billing/collections-aging'],
+		actions: { GET: PageActionEnum.VIEW }
+	},
+	'/reports/billing/revenue-by-department': {
+		pageUrls: ['/medora/home/reports/billing/revenue-by-department'],
+		actions: { GET: PageActionEnum.VIEW }
+	},
+	'/reports/billing/ip-financial-snapshot': {
+		pageUrls: ['/medora/home/reports/billing/ip-financial-snapshot'],
+		actions: { GET: PageActionEnum.VIEW }
+	},
+	'/reports/inventory/low-stock': {
+		pageUrls: ['/medora/home/reports/inventory/low-stock'],
+		actions: { GET: PageActionEnum.VIEW }
+	},
+	'/reports/inventory/expired': {
+		pageUrls: ['/medora/home/reports/inventory/expired'],
+		actions: { GET: PageActionEnum.VIEW }
+	},
+	'/reports/inventory/movement': {
+		pageUrls: ['/medora/home/reports/inventory/movement'],
+		actions: { GET: PageActionEnum.VIEW }
+	},
+	'/reports/inventory/department-consumption': {
+		pageUrls: ['/medora/home/reports/inventory/department-consumption'],
+		actions: { GET: PageActionEnum.VIEW }
+	},
+	'/reports/inventory/stock-valuation': {
+		pageUrls: ['/medora/home/reports/inventory/stock-valuation'],
+		actions: { GET: PageActionEnum.VIEW }
+	},
+	'/reports/inventory/grn-po-variance': {
+		pageUrls: ['/medora/home/reports/inventory/grn-po-variance'],
+		actions: { GET: PageActionEnum.VIEW }
+	},
+	'/reports/procurement/open-po-pipeline': {
+		pageUrls: ['/medora/home/reports/procurement/open-po-pipeline'],
+		actions: { GET: PageActionEnum.VIEW }
+	},
+	'/reports/procurement/vendor-spend': {
+		pageUrls: ['/medora/home/reports/procurement/vendor-spend'],
+		actions: { GET: PageActionEnum.VIEW }
+	},
+	'/reports/management/branch-summary': {
+		pageUrls: ['/medora/home/reports/management/branch-summary'],
+		actions: { GET: PageActionEnum.VIEW }
+	},
+	'/reports/management/ip-census-revenue': {
+		pageUrls: ['/medora/home/reports/management/ip-census-revenue'],
+		actions: { GET: PageActionEnum.VIEW }
+	},
+	'/reports/audit/unbilled-services': {
+		pageUrls: ['/medora/home/reports/audit/unbilled-services'],
+		actions: { GET: PageActionEnum.VIEW }
+	},
+	'/reports/audit/discount-audit': {
+		pageUrls: ['/medora/home/reports/audit/discount-audit'],
+		actions: { GET: PageActionEnum.VIEW }
+	},
+	'/reports/clinical/revenue-by-doctor': {
+		pageUrls: ['/medora/home/reports/clinical/revenue-by-doctor'],
+		actions: { GET: PageActionEnum.VIEW }
+	},
+	'/reports/clinical/patient-activity': {
+		pageUrls: ['/medora/home/reports/clinical/patient-activity'],
+		actions: { GET: PageActionEnum.VIEW }
+	},
+	'/reports/clinical/cpoe-activity-by-doctor': {
+		pageUrls: ['/medora/home/reports/clinical/cpoe-activity-by-doctor'],
+		actions: { GET: PageActionEnum.VIEW }
+	},
 	'/inventory/reports/expired': {
-		pageUrls: ['/medora/home/inventory/reports/expired'],
+		pageUrls: ['/medora/home/reports/inventory/expired'],
 		action: PageActionEnum.EXPORT
 	},
 	'/inventory/reports/low-stock': {
-		pageUrls: ['/medora/home/inventory/reports/low-stock'],
+		pageUrls: ['/medora/home/reports/inventory/low-stock'],
 		action: PageActionEnum.EXPORT
 	},
 	'/inventory/reports/movement': {
-		pageUrls: ['/medora/home/inventory/reports/movement'],
+		pageUrls: ['/medora/home/reports/inventory/movement'],
 		action: PageActionEnum.EXPORT
 	},
 	'/inventory/stock': {

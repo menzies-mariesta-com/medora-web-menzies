@@ -61,22 +61,123 @@ export const PAGE_ACTIONS_BY_PAGE_URL: Record<
 		PageActionEnum.EDIT,
 		PageActionEnum.EXPORT
 	],
-	'/medora/home/inventory/reports': [
+	'/medora/home/reports': [
 		PageActionEnum.VIEW,
 		PageActionEnum.EXPORT
 	],
-	'/medora/home/inventory/reports/low-stock': [
+	'/medora/home/reports/billing': [
 		PageActionEnum.VIEW,
 		PageActionEnum.EXPORT
 	],
-	'/medora/home/inventory/reports/expired': [
+	'/medora/home/reports/billing/daily-revenue': [
 		PageActionEnum.VIEW,
 		PageActionEnum.EXPORT
 	],
-	'/medora/home/inventory/reports/movement': [
+	'/medora/home/reports/billing/revenue-by-category': [
 		PageActionEnum.VIEW,
 		PageActionEnum.EXPORT
 	],
+	'/medora/home/reports/billing/discount-analysis': [
+		PageActionEnum.VIEW,
+		PageActionEnum.EXPORT
+	],
+	'/medora/home/reports/billing/open-bills': [
+		PageActionEnum.VIEW,
+		PageActionEnum.EXPORT
+	],
+	'/medora/home/reports/billing/collections-aging': [
+		PageActionEnum.VIEW,
+		PageActionEnum.EXPORT
+	],
+	'/medora/home/reports/billing/revenue-by-department': [
+		PageActionEnum.VIEW,
+		PageActionEnum.EXPORT
+	],
+	'/medora/home/reports/billing/ip-financial-snapshot': [
+		PageActionEnum.VIEW,
+		PageActionEnum.EXPORT
+	],
+	'/medora/home/reports/inventory': [
+		PageActionEnum.VIEW,
+		PageActionEnum.EXPORT
+	],
+	'/medora/home/reports/inventory/low-stock': [
+		PageActionEnum.VIEW,
+		PageActionEnum.EXPORT
+	],
+	'/medora/home/reports/inventory/expired': [
+		PageActionEnum.VIEW,
+		PageActionEnum.EXPORT
+	],
+	'/medora/home/reports/inventory/movement': [
+		PageActionEnum.VIEW,
+		PageActionEnum.EXPORT
+	],
+	'/medora/home/reports/inventory/department-consumption': [
+		PageActionEnum.VIEW,
+		PageActionEnum.EXPORT
+	],
+	'/medora/home/reports/inventory/stock-valuation': [
+		PageActionEnum.VIEW,
+		PageActionEnum.EXPORT
+	],
+	'/medora/home/reports/inventory/grn-po-variance': [
+		PageActionEnum.VIEW,
+		PageActionEnum.EXPORT
+	],
+	'/medora/home/reports/procurement': [
+		PageActionEnum.VIEW,
+		PageActionEnum.EXPORT
+	],
+	'/medora/home/reports/procurement/open-po-pipeline': [
+		PageActionEnum.VIEW,
+		PageActionEnum.EXPORT
+	],
+	'/medora/home/reports/procurement/vendor-spend': [
+		PageActionEnum.VIEW,
+		PageActionEnum.EXPORT
+	],
+	'/medora/home/reports/management': [
+		PageActionEnum.VIEW,
+		PageActionEnum.EXPORT
+	],
+	'/medora/home/reports/management/branch-summary': [
+		PageActionEnum.VIEW,
+		PageActionEnum.EXPORT
+	],
+	'/medora/home/reports/management/ip-census-revenue': [
+		PageActionEnum.VIEW,
+		PageActionEnum.EXPORT
+	],
+	'/medora/home/reports/audit': [
+		PageActionEnum.VIEW,
+		PageActionEnum.EXPORT
+	],
+	'/medora/home/reports/audit/unbilled-services': [
+		PageActionEnum.VIEW,
+		PageActionEnum.EXPORT
+	],
+	'/medora/home/reports/audit/discount-audit': [
+		PageActionEnum.VIEW,
+		PageActionEnum.EXPORT
+	],
+	'/medora/home/reports/clinical': [
+		PageActionEnum.VIEW,
+		PageActionEnum.EXPORT
+	],
+	'/medora/home/reports/clinical/revenue-by-doctor': [
+		PageActionEnum.VIEW,
+		PageActionEnum.EXPORT
+	],
+	'/medora/home/reports/clinical/patient-activity': [
+		PageActionEnum.VIEW,
+		PageActionEnum.EXPORT
+	],
+	'/medora/home/reports/clinical/cpoe-activity-by-doctor': [
+		PageActionEnum.VIEW,
+		PageActionEnum.EXPORT
+	],
+
 
 	// ── Billing: post + print ──
 	'/medora/home/billing/bill': [

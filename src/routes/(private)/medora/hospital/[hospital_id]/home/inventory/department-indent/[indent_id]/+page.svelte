@@ -1,4 +1,6 @@
 <script lang="ts">
+import WashDataLoading from '$lib/component/wash/loading/WashDataLoading.svelte';
+
 	import { resolve } from '$app/paths';
 	import { goto } from '$app/navigation';
 	import { page } from '$app/state';
@@ -279,15 +281,11 @@ const toastService = new ToastService();
 			{/if}
 		</h1>
 	</div>
-	{#if detailLoading}
-		<span
-			class="loading loading-sm loading-spinner"
-			aria-label="Loading"
-		></span>
-	{/if}
 </div>
 
-{#if detail && !detailLoading}
+{#if detailLoading}
+	<WashDataLoading />
+{:else if detail}
 	{#if detail.statusTaggingId === InvDepartmentIndentStatusTaggingEnum.PENDING_CENTRAL && selectedInventoryFromStoreId != null && detail.toStoreId === selectedInventoryFromStoreId}
 		<div class="mb-4 alert text-sm alert-info" role="status">
 			{m.inv_di_pending_central_fulfill_hint()}

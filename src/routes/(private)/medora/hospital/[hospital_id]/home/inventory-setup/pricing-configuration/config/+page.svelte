@@ -1,4 +1,6 @@
 <script lang="ts">
+import WashDataLoading from '$lib/component/wash/loading/WashDataLoading.svelte';
+
 	import { page } from '$app/state';
 	import WashButton from '$lib/component/wash/button/WashButton.svelte';
 	import WashCard from '$lib/component/wash/card/WashCard.svelte';
@@ -438,7 +440,7 @@
 				</p>
 			{:else if assignmentLoading}
 				<div class="flex justify-center py-10">
-					<span class="loading loading-spinner loading-lg text-primary"></span>
+					<WashDataLoading />
 				</div>
 			{:else}
 				<div

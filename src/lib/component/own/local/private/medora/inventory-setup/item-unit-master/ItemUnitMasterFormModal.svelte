@@ -1,4 +1,6 @@
 <script lang="ts">
+import WashDataLoading from '$lib/component/wash/loading/WashDataLoading.svelte';
+
 	import { page } from '$app/state';
 	import type { DialogSlotProps } from '$lib/model/interface/dialog.interface';
 	import WashButton from '$lib/component/wash/button/WashButton.svelte';
@@ -162,7 +164,7 @@
 </script>
 
 {#if isLoading}
-	<p class="text-sm opacity-70">{m.loading()}</p>
+	<WashDataLoading />
 {:else}
 	<form onsubmit={handleSubmit} class="flex min-h-0 flex-1 flex-col">
 		<div class="min-h-0 flex-1 overflow-y-auto px-4 py-3">

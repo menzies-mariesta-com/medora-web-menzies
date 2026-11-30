@@ -1,4 +1,6 @@
 <script lang="ts">
+import WashDataLoading from '$lib/component/wash/loading/WashDataLoading.svelte';
+
 	import { page } from '$app/state';
 	import WashAlert from '$lib/component/wash/alert/WashAlert.svelte';
 	import LucidePrinter from '$lib/component/own/library/lucide/LucidePrinter.svelte';
@@ -11,6 +13,7 @@
 	import { m } from '$lib/paraglide/messages';
 	import { ToastService } from '$lib/service/toast.service.svelte';
 	import { VisitState } from '$lib/state/visit.state.svelte';
+	import { parsedVisitIdFromUrlOrState } from '$lib/util/medora-visit-scope.util';
 	import { buildDischargeSummaryPrintBodyHtml } from '$lib/util/discharge-summary-print-body.util';
 	import {
 		buildPrintHtmlFromDocumentMasterBootstrap,
@@ -38,9 +41,10 @@
 
 	const hospitalId = $derived(page.params.hospital_id ?? '');
 	const visitId = $derived(
-		parseUuid(page.url.searchParams.get('visitId') ?? '') ??
-			parseUuid(String(VisitState.visitId ?? '')) ??
-			''
+		parsedVisitIdFromUrlOrState(
+			page.url.searchParams.get('visitId'),
+			VisitState.visitId
+		)
 	);
 
 	let summary = $state<DischargeSummaryRow | null>(null);
@@ -425,13 +429,8 @@
 			className="z-0"
 		/>
 	{:else if isLoading && !summary && !hospitalCourse}
-		<div
-			class="no-print mb-3 flex items-center gap-2 text-sm text-base-content/70"
-			role="status"
-			aria-live="polite"
-		>
-			<span class="loading loading-spinner loading-sm"></span>
-			{m.loading()}
+		<div class="no-print mb-3">
+			<WashDataLoading />
 		</div>
 	{:else}
 		<article class="discharge-document">

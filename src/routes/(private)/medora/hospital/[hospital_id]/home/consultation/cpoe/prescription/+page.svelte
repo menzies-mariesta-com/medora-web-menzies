@@ -1,4 +1,6 @@
 <script lang="ts">
+import WashDataLoading from '$lib/component/wash/loading/WashDataLoading.svelte';
+
 	import { parseUuid } from '$lib/util/id.util';
 	import { page } from '$app/state';
 	import { StatusColorEnum } from '$lib/model/enum/color.enum';
@@ -479,7 +481,7 @@
 
 <div class="flex flex-col gap-4">
 	<WashCard>
-		<WashCardBody className="gap-4">
+		<WashCardBody >
 			<WashCardBodyTitle>
 				{msg.mo_clinical_medication_draft_title()}
 			</WashCardBodyTitle>
@@ -729,7 +731,7 @@
 	</WashCard>
 
 	<WashCard>
-		<WashCardBody className="gap-4">
+		<WashCardBody >
 			<WashCardBodyTitle>
 				{msg.mo_clinical_free_text_notes()}
 			</WashCardBodyTitle>
@@ -774,7 +776,7 @@
 				</WashCardBodyTitle>
 
 				{#if isLoading}
-					<p class="text-sm opacity-70">{m.loading()}</p>
+					<WashDataLoading />
 				{:else if activeNotes.length === 0}
 					<p class="text-sm opacity-70">
 						{msg.consultation_cpoe_prescription_empty()}

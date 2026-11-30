@@ -1,4 +1,5 @@
 <script lang="ts">
+	import WashDataLoading from '$lib/component/wash/loading/WashDataLoading.svelte';
 	import { page } from '$app/state';
 	import WashAlert from '$lib/component/wash/alert/WashAlert.svelte';
 	import WashButton from '$lib/component/wash/button/WashButton.svelte';
@@ -30,6 +31,8 @@
 	import { printByFromPage } from '$lib/tool/emr/document-master-client-print.util';
 	import { can } from '$lib/state/page-permission.state.svelte';
 	import { m } from '$lib/paraglide/messages';
+	import { VisitState } from '$lib/state/visit.state.svelte';
+	import { visitIdStrFromUrlOrState } from '$lib/util/medora-visit-scope.util';
 
 	const msg = m as Record<string, (inputs?: object) => string>;
 	const lifeCycle = new LifeCycleUtil();
@@ -38,7 +41,10 @@
 
 	const hospitalId = $derived(page.params.hospital_id ?? '');
 	const visitId = $derived(
-		parseUuid(page.url.searchParams.get('visitId') ?? '') ?? ''
+		visitIdStrFromUrlOrState(
+			page.url.searchParams.get('visitId'),
+			VisitState.visitId
+		)
 	);
 	const printByName = $derived(printByFromPage(page));
 	const mlcApi = $derived(
@@ -424,7 +430,7 @@
 				'Select an ED visit from the bar above to document a medico-legal case.'}
 		/>
 	{:else if loading}
-		<p class="text-sm">{m.loading?.() ?? 'Loading…'}</p>
+		<WashDataLoading />
 	{:else if loadError}
 		<WashAlert
 			type={StatusColorEnum.ERROR}

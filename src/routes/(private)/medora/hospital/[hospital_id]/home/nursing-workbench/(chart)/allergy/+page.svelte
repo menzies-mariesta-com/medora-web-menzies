@@ -1,8 +1,11 @@
 <script lang="ts">
+import { VisitState } from '$lib/state/visit.state.svelte';
+import { visitIdStrFromUrlOrState } from '$lib/util/medora-visit-scope.util';
 	import { parseUuid } from '$lib/util/id.util';
 	import { page } from '$app/state';
 	import { StatusColorEnum } from '$lib/model/enum/color.enum';
 	import WashAlert from '$lib/component/wash/alert/WashAlert.svelte';
+	import WashDataLoading from '$lib/component/wash/loading/WashDataLoading.svelte';
 	import { dialogService } from '$lib/service/dialog.service.svelte';
 	import { PatientAllergyDialogState } from '$lib/state/patient-allergy-dialog.state.svelte';
 	import LPatientAllergyDialogContent from '$lib/component/own/local/private/medora/emr/LPatientAllergyDialogContent.svelte';
@@ -28,7 +31,10 @@
 	} from '$lib/util/nursing-chart-visit-load.util';
 
 	const visitIdStr = $derived(
-		page.url.searchParams.get('visitId') ?? ''
+		visitIdStrFromUrlOrState(
+			page.url.searchParams.get('visitId'),
+			VisitState.visitId
+		)
 	);
 	const visitId = $derived(parseUuid(visitIdStr) ?? '');
 	const hospitalId = $derived(
@@ -438,11 +444,7 @@
 			message="Visit not found."
 		/>
 	{:else if !visit}
-		<div
-			class="flex min-h-32 items-center justify-center text-sm text-base-content/70"
-		>
-			Loading visit…
-		</div>
+		<WashDataLoading label="Loading visit…" className="min-h-32" />
 	{:else}
 		<div class={TableEnum.HEIGHT}>
 			<MenziesTable

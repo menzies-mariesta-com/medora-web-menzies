@@ -1,4 +1,6 @@
 <script lang="ts">
+import WashDataLoading from '$lib/component/wash/loading/WashDataLoading.svelte';
+
 	import { uuidV7 } from '$lib/util/id.util';
 	import { resolve } from '$app/paths';
 	import { goto } from '$app/navigation';
@@ -716,13 +718,12 @@
 					</WashButton>
 				</WashTooltip>
 				<h2 class="text-lg font-semibold">{m.inv_pr_edit_title()}</h2>
-				{#if detailLoading}
-					<span
-						class="loading loading-sm loading-spinner text-base-content/50"
-					></span>
-				{/if}
 			</div>
 		</div>
+
+		{#if detailLoading}
+			<WashDataLoading />
+		{/if}
 
 		<div
 			class="flex flex-wrap items-center justify-start gap-2 sm:justify-end"

@@ -1,4 +1,6 @@
 <script lang="ts">
+import WashDataLoading from '$lib/component/wash/loading/WashDataLoading.svelte';
+
 	import WashAlert from '$lib/component/wash/alert/WashAlert.svelte';
 	import WashButton from '$lib/component/wash/button/WashButton.svelte';
 	import { BillingVisitOpenModeEnum } from '$lib/model/enum/billing-visit-open-mode.enum';
@@ -173,13 +175,13 @@
 			'Select a visit to see open bills for that patient.'}
 	</p>
 {:else if isLoading}
-	<p class="mb-3 text-sm text-base-content/60">Loading billing context…</p>
+	<WashDataLoading label="Loading billing context…" />
 {:else if loadError}
 	<p class="mb-3 text-sm text-error">{loadError}</p>
 {:else if context}
 	{#if context.visitOpenMode === BillingVisitOpenModeEnum.ONE_VISIT_ONE_BILL && context.openBills.length > 0}
 		<WashAlert
-			className="mb-3"
+			
 			type={StatusColorEnum.INFO}
 			message={msg.billing_scope_one_bill_banner?.() ??
 				'Close all open bills before opening another visit for this patient.'}
@@ -188,7 +190,7 @@
 
 	{#if batchError}
 		<WashAlert
-			className="mb-3"
+			
 			type={StatusColorEnum.ERROR}
 			message={batchError}
 		/>

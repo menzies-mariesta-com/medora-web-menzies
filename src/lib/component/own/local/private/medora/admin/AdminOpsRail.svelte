@@ -1,4 +1,6 @@
 <script lang="ts">
+import WashDataLoading from '$lib/component/wash/loading/WashDataLoading.svelte';
+
 	import { LifeCycleUtil } from '$lib/util/life-cycle.util.svelte';
 	import { DateTimeUtil } from '$lib/util/date-time.util.svelte';
 	import type {
@@ -192,7 +194,7 @@
 					? 'lg:col-span-2'
 					: ''}"
 			>
-				<span class="loading loading-spinner loading-md text-primary"></span>
+				<WashDataLoading />
 			</div>
 		{:else if errorMessage && !ops}
 			<p

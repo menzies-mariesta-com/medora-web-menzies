@@ -1,4 +1,6 @@
 <script lang="ts">
+import WashDataLoading from '$lib/component/wash/loading/WashDataLoading.svelte';
+
 	import { onMount } from 'svelte';
 	import WashDialog from '$lib/component/wash/dialog/WashDialog.svelte';
 	import WashButton from '$lib/component/wash/button/WashButton.svelte';
@@ -257,7 +259,7 @@
 	<div class="p-4">
 		{#if isLoading}
 			<div class="flex items-center justify-center py-10">
-				<span class="loading loading-spinner loading-lg"></span>
+				<WashDataLoading />
 			</div>
 		{:else if fetchError}
 			<p class="text-sm text-error">{fetchError}</p>

@@ -1,4 +1,6 @@
 <script lang="ts">
+import WashDataLoading from '$lib/component/wash/loading/WashDataLoading.svelte';
+
 	import { page } from '$app/state';
 	import WashButton from '$lib/component/wash/button/WashButton.svelte';
 	import WashCard from '$lib/component/wash/card/WashCard.svelte';
@@ -334,8 +336,7 @@
 
 		{#if isLoading && hospitals.length === 0}
 			<div class="flex flex-1 items-center justify-center py-16">
-				<span class="loading loading-spinner loading-lg text-primary"
-				></span>
+				<WashDataLoading />
 			</div>
 		{:else if hospitals.length === 0}
 			<p class="py-16 text-center text-base-content/70">

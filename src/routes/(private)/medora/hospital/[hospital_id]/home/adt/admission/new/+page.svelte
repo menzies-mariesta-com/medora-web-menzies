@@ -1,4 +1,6 @@
 <script lang="ts">
+import WashDataLoading from '$lib/component/wash/loading/WashDataLoading.svelte';
+
 	import { page } from '$app/state';
 	import WashButton from '$lib/component/wash/button/WashButton.svelte';
 	import WashCard from '$lib/component/wash/card/WashCard.svelte';
@@ -551,7 +553,7 @@
 					{/if}
 				</p>
 				{#if loadingOrder}
-					<p class="text-sm opacity-70">Loading admission order…</p>
+					<WashDataLoading label="Loading admission order…"  />
 				{/if}
 				<div
 					class="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3"
@@ -608,7 +610,7 @@
 								{/if}
 							</label>
 							{#if loadingSource}
-								<p class="pt-2 text-sm opacity-70">Loading…</p>
+								<WashDataLoading />
 							{:else}
 								<WashSelect
 									id="adm-source-opd"

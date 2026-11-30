@@ -1,4 +1,6 @@
 <script lang="ts">
+import WashDataLoading from '$lib/component/wash/loading/WashDataLoading.svelte';
+
 	import { resolve } from '$app/paths';
 	import { goto } from '$app/navigation';
 	import { page } from '$app/state';
@@ -472,7 +474,7 @@
 				{m.inv_pr_approve_need_prId()}
 			</p>
 		{:else if loading && !detail}
-			<p class="text-sm text-base-content/70">{m.loading()}</p>
+			<WashDataLoading />
 		{:else if detail}
 			<div class="mb-6 grid grid-cols-1 gap-4 md:grid-cols-2">
 				<div class="space-y-2 rounded-lg bg-base-200 p-4 text-sm">

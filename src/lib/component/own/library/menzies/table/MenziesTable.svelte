@@ -12,6 +12,8 @@
 	  small client-sliced lists (e.g. embedded pickers).
 -->
 <script lang="ts">
+import WashDataLoading from '$lib/component/wash/loading/WashDataLoading.svelte';
+
 	import { createEventDispatcher, type Snippet, untrack } from 'svelte';
 
 	import WashTable from '$lib/component/wash/table/WashTable.svelte';
@@ -711,7 +713,7 @@
 							<WashButton
 								type="button"
 								variant="ghost"
-								size="sm"
+								
 								square={true}
 								className="btn-secondary cursor-pointer"
 								onClick={handleRefresh}
@@ -731,7 +733,7 @@
 							<WashButton
 								type="button"
 								variant="ghost"
-								size="sm"
+								
 								square={true}
 								className="btn-primary cursor-pointer"
 								onClick={handleAdd}
@@ -848,7 +850,7 @@
 							class="py-6 text-center opacity-70"
 						>
 							{#if isLoading}
-								<span class="loading loading-spinner loading-md"></span>
+								<WashDataLoading />
 							{:else}
 								{emptyMessage}
 							{/if}

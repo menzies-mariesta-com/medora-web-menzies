@@ -1,7 +1,6 @@
 <script lang="ts">
 	import { page } from '$app/state';
 	import { untrack } from 'svelte';
-	import { parseUuid } from '$lib/util/id.util';
 	import WashAlert from '$lib/component/wash/alert/WashAlert.svelte';
 	import WashButton from '$lib/component/wash/button/WashButton.svelte';
 	import WashCard from '$lib/component/wash/card/WashCard.svelte';
@@ -37,6 +36,8 @@
 	import { formatMenziesTableDateTime } from '$lib/util/menzies-table-datetime.util';
 	import { buildPrintDocumentHtml } from '$lib/util/print-document-html.util';
 	import { printHtmlInIframe } from '$lib/util/document-master-print.util.svelte';
+	import { VisitState } from '$lib/state/visit.state.svelte';
+	import { parsedVisitIdFromUrlOrState } from '$lib/util/medora-visit-scope.util';
 
 	const msg = m as Record<string, (inputs?: object) => string>;
 	const toastService = new ToastService();
@@ -51,7 +52,10 @@
 			: ''
 	);
 	const visitId = $derived(
-		parseUuid(page.url.searchParams.get('visitId') ?? '') ?? ''
+		parsedVisitIdFromUrlOrState(
+			page.url.searchParams.get('visitId'),
+			VisitState.visitId
+		)
 	);
 	const apiBase = $derived(
 		hospitalId

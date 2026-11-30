@@ -1,4 +1,6 @@
 <script lang="ts">
+import WashDataLoading from '$lib/component/wash/loading/WashDataLoading.svelte';
+
 	import IpdAccommodationBillingPolicyPanel from '$lib/component/own/local/private/medora/billing/IpdAccommodationBillingPolicyPanel.svelte';
 	import WashButton from '$lib/component/wash/button/WashButton.svelte';
 	import WashCard from '$lib/component/wash/card/WashCard.svelte';
@@ -145,7 +147,7 @@
 			{msg.billing_settings_title?.() ?? 'Billing settings'}
 		</WashCardBodyTitle>
 		{#if isLoading}
-			<p class="text-sm text-base-content/70">Loading…</p>
+			<WashDataLoading />
 		{:else}
 			<fieldset class="space-y-3">
 				<legend class="text-sm font-medium">

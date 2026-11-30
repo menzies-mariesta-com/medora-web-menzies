@@ -78,7 +78,7 @@ export async function downloadRowsAsPdf(params: {
 	title: string;
 	subtitle?: string;
 }): Promise<void> {
-	await downloadInventoryReportPdf({
+	downloadInventoryReportPdf({
 		filename: params.filename,
 		title: params.title,
 		subtitle: params.subtitle,

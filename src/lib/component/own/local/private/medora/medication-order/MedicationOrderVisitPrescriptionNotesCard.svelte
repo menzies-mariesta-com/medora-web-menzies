@@ -1,4 +1,6 @@
 <script lang="ts">
+import WashDataLoading from '$lib/component/wash/loading/WashDataLoading.svelte';
+
 	import WashCard from '$lib/component/wash/card/WashCard.svelte';
 	import WashCardBody from '$lib/component/wash/card/body/WashCardBody.svelte';
 	import WashCardBodyTitle from '$lib/component/wash/card/body/title/WashCardBodyTitle.svelte';
@@ -91,7 +93,7 @@ let {
 			aria-label={m.med_order_int_prescription_notes_title()}
 		>
 			{#if isLoading}
-				<p class="text-sm text-base-content/70">{m.loading()}</p>
+				<WashDataLoading />
 			{:else if activeNotes.length === 0}
 				<p class="text-sm text-base-content/70">
 					{m.med_order_int_prescription_notes_empty()}

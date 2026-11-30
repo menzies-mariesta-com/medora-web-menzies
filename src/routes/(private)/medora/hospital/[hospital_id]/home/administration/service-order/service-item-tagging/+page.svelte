@@ -1,4 +1,6 @@
 <script lang="ts">
+import WashDataLoading from '$lib/component/wash/loading/WashDataLoading.svelte';
+
 	import { page } from '$app/state';
 	import WashButton from '$lib/component/wash/button/WashButton.svelte';
 	import WashCard from '$lib/component/wash/card/WashCard.svelte';
@@ -932,7 +934,7 @@
 							<div
 								class="flex min-h-[200px] items-center justify-center"
 							>
-								<span class="loading loading-spinner"></span>
+								<WashDataLoading />
 							</div>
 						{:else if comparativeRows.length === 0}
 							<div

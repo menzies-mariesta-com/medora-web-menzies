@@ -1,4 +1,7 @@
 <script lang="ts">
+import WashDataLoading from '$lib/component/wash/loading/WashDataLoading.svelte';
+import { visitIdStrFromUrlOrState } from '$lib/util/medora-visit-scope.util';
+
 	import { parseUuid } from '$lib/util/id.util';
 	import { formatMenziesTableDateTime } from '$lib/util/menzies-table-datetime.util';
 	import { page } from '$app/state';
@@ -79,7 +82,10 @@
 	};
 
 	const visitIdStr = $derived(
-		page.url.searchParams.get('visitId') ?? ''
+		visitIdStrFromUrlOrState(
+			page.url.searchParams.get('visitId'),
+			VisitState.visitId
+		)
 	);
 	const visitId = $derived(parseUuid(visitIdStr) ?? '');
 	const hospitalId = $derived(
@@ -2165,7 +2171,7 @@
 								{m.mo_clinical_problem_list_title()}
 							</WashCardBodyTitle>
 							{#if isLoadingGrid || isLoadingVisit}
-								<p class="text-ink-muted text-sm">{m.loading()}</p>
+								<WashDataLoading />
 							{:else if problemListRows.length === 0}
 								<p class="text-ink-muted text-sm">
 									{m.mo_clinical_problem_list_empty()}

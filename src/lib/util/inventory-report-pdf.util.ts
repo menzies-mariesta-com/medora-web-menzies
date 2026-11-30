@@ -1,4 +1,4 @@
-import { htmlStringToPdfBlob } from '$lib/util/html-to-pdf.util';
+import { jsPDF } from 'jspdf';
 
 export type InventoryReportPdfColumn = {
 	header: string;
@@ -50,26 +50,118 @@ tr:nth-child(even){background:#fafafa}
 </body></html>`;
 }
 
-export async function downloadInventoryReportPdf(params: {
+const MARGIN_MM = 12;
+const LINE_MM = 3.6;
+
+/** Vector PDF (no html2canvas) — reliable inside modals and for large row counts. */
+export function downloadInventoryReportPdf(params: {
 	filename: string;
 	title: string;
 	subtitle?: string;
 	columns: InventoryReportPdfColumn[];
 	rows: Record<string, unknown>[];
-}): Promise<void> {
-	const html = buildInventoryReportTableHtml({
-		title: params.title,
-		subtitle: params.subtitle,
-		columns: params.columns,
-		rows: params.rows
+}): void {
+	const { columns, rows, title, subtitle, filename } = params;
+	if (columns.length === 0) return;
+
+	const landscape = columns.length > 5;
+	const pdf = new jsPDF({
+		orientation: landscape ? 'landscape' : 'portrait',
+		unit: 'mm',
+		format: 'a4'
 	});
-	const blob = await htmlStringToPdfBlob(html);
-	const url = URL.createObjectURL(blob);
-	const a = document.createElement('a');
-	a.href = url;
-	a.download = params.filename.endsWith('.pdf')
-		? params.filename
-		: `${params.filename}.pdf`;
-	a.click();
-	URL.revokeObjectURL(url);
+
+	const pageHeight = pdf.internal.pageSize.getHeight();
+	const pageWidth = pdf.internal.pageSize.getWidth();
+	const usableWidth = pageWidth - MARGIN_MM * 2;
+	const colWidth = usableWidth / columns.length;
+
+	let y = MARGIN_MM;
+
+	pdf.setFontSize(14);
+	pdf.setFont('helvetica', 'bold');
+	pdf.text(title, MARGIN_MM, y);
+	y += 7;
+
+	if (subtitle?.trim()) {
+		pdf.setFontSize(9);
+		pdf.setFont('helvetica', 'normal');
+		const subLines = pdf.splitTextToSize(subtitle.trim(), usableWidth);
+		pdf.text(subLines, MARGIN_MM, y);
+		y += subLines.length * LINE_MM + 2;
+	}
+
+	pdf.setFontSize(8);
+	pdf.setFont('helvetica', 'bold');
+	const headerBlockH = drawTableRow(pdf, columns, null, y, colWidth, true);
+	y += headerBlockH + 1;
+
+	pdf.setFont('helvetica', 'normal');
+	pdf.setFontSize(7);
+
+	for (const row of rows) {
+		const rowH = measureTableRow(pdf, columns, row, colWidth, false);
+		if (y + rowH > pageHeight - MARGIN_MM) {
+			pdf.addPage();
+			y = MARGIN_MM;
+			pdf.setFontSize(8);
+			pdf.setFont('helvetica', 'bold');
+			y += drawTableRow(pdf, columns, null, y, colWidth, true) + 1;
+			pdf.setFont('helvetica', 'normal');
+			pdf.setFontSize(7);
+		}
+		y += drawTableRow(pdf, columns, row, y, colWidth, false);
+	}
+
+	const safe = filename.endsWith('.pdf') ? filename : `${filename}.pdf`;
+	pdf.save(safe.replace(/[^\w.-]+/g, '_'));
+}
+
+function cellLines(
+	pdf: jsPDF,
+	text: string,
+	maxWidth: number
+): string[] {
+	const t = text.replace(/\s+/g, ' ').trim();
+	if (!t) return [''];
+	return pdf.splitTextToSize(t, Math.max(4, maxWidth - 1));
+}
+
+function measureTableRow(
+	pdf: jsPDF,
+	columns: InventoryReportPdfColumn[],
+	row: Record<string, unknown> | null,
+	colWidth: number,
+	isHeader: boolean
+): number {
+	let maxLines = 1;
+	for (let i = 0; i < columns.length; i++) {
+		const col = columns[i]!;
+		const text = isHeader ? col.header : col.cell(row ?? {});
+		const lines = cellLines(pdf, text, colWidth);
+		maxLines = Math.max(maxLines, lines.length);
+	}
+	return maxLines * LINE_MM + 2;
+}
+
+function drawTableRow(
+	pdf: jsPDF,
+	columns: InventoryReportPdfColumn[],
+	row: Record<string, unknown> | null,
+	y: number,
+	colWidth: number,
+	isHeader: boolean
+): number {
+	const rowH = measureTableRow(pdf, columns, row, colWidth, isHeader);
+	let x = MARGIN_MM;
+	for (let i = 0; i < columns.length; i++) {
+		const col = columns[i]!;
+		const text = isHeader ? col.header : col.cell(row ?? {});
+		const lines = cellLines(pdf, text, colWidth);
+		pdf.text(lines, x + 0.5, y + LINE_MM);
+		pdf.setDrawColor(200);
+		pdf.rect(x, y, colWidth, rowH);
+		x += colWidth;
+	}
+	return rowH;
 }

@@ -35,9 +35,8 @@ import {
 	const hospitalId = $derived(page.params.hospital_id ?? '');
 
 	// Page list comes from server: all pages for OWNER/SYSTEM_ADMIN, filtered by user group for STAFF
-	$effect(() => {
-		if (data.pageData?.length !== undefined)
-			setPageData(data.pageData);
+	$effect.pre(() => {
+		if (data.pageData?.length !== undefined) setPageData(data.pageData);
 	});
 
 	// Per-page action grants drive button gating everywhere under this layout.
@@ -177,11 +176,22 @@ import {
 		replaceState(target, page.state);
 	});
 
+	/** Skip GSAP on first paint (refresh/login); animate only after in-app route changes. */
+	let seenMainPath = $state<string | null>(null);
+	let animateMainContent = $state(false);
+	$effect(() => {
+		const p = page.url.pathname;
+		if (seenMainPath !== null && seenMainPath !== p) {
+			animateMainContent = true;
+		}
+		seenMainPath = p;
+	});
+
 	/** Section index → first sub-page (client navigations; mirrors home layout server redirect). */
 	$effect(() => {
 		if (!browser || !hospitalId) return;
 		// `getSectionIndexRedirectTarget` reads the nav store; keep it the dependency.
-		getPageData();
+		if (getPageData().length === 0) return;
 		const target = getSectionIndexRedirectTarget(hospitalId, page.url.search);
 		if (!target?.startsWith(`/medora/hospital/${hospitalId}/home`)) {
 			return;
@@ -306,7 +316,7 @@ import {
 	{/if}
 	<div class="my-main p-3" class:my-main-embed={isEmbed}>
 		{#key page.url.pathname}
-			<AnimatedPageContent>
+			<AnimatedPageContent type={animateMainContent ? 'fadeUp' : false}>
 				{#if children}
 					{@render children()}
 				{/if}

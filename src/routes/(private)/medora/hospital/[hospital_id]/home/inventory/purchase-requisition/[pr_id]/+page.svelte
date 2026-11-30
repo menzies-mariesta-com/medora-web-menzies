@@ -1,4 +1,6 @@
 <script lang="ts">
+import WashDataLoading from '$lib/component/wash/loading/WashDataLoading.svelte';
+
 	import { uuidV7 } from '$lib/util/id.util';
 	import { resolve } from '$app/paths';
 	import { goto } from '$app/navigation';
@@ -454,13 +456,12 @@
 				<h2 class="text-lg font-semibold">
 					View purchase requisition
 				</h2>
-				{#if detailLoading}
-					<span
-						class="loading loading-sm loading-spinner text-base-content/50"
-					></span>
-				{/if}
 			</div>
 		</div>
+
+		{#if detailLoading}
+			<WashDataLoading />
+		{:else}
 
 		<div
 			class="flex flex-wrap items-center justify-start gap-2 sm:justify-end"
@@ -485,6 +486,7 @@
 				>
 			{/if}
 		</div>
+		{/if}
 	</div>
 
 	<div class="grid grid-cols-1 gap-4 lg:grid-cols-2">

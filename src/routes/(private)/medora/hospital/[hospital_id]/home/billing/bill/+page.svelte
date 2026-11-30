@@ -1,4 +1,6 @@
 <script lang="ts">
+import WashDataLoading from '$lib/component/wash/loading/WashDataLoading.svelte';
+
 	import { parseUuid } from '$lib/util/id.util';
 	import { page } from '$app/state';
 	import LBillingBillPage from '$lib/component/own/local/private/medora/billing/LBillingBillPage.svelte';
@@ -49,7 +51,7 @@
 </script>
 
 {#if segmentLoading && visitId && visitTypeId == null}
-	<p class="text-sm text-base-content/70">Loading visit billing context…</p>
+	<WashDataLoading label="Loading visit billing context…"  />
 {:else}
 	<LBillingScopePanel
 		{hospitalId}

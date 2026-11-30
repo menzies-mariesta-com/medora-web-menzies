@@ -10,6 +10,7 @@
 	import { StringUtil } from '$lib/util/string.util.svelte';
 	import { getPatientPhotoDisplayUrl } from '$lib/util/staff-photo.util';
 	import LVisitAlertIndicators from '$lib/component/own/local/private/medora/emr/LVisitAlertIndicators.svelte';
+	import WashDataLoading from '$lib/component/wash/loading/WashDataLoading.svelte';
 	import { VisitState } from '$lib/state/visit.state.svelte';
 	import type { VisitBarColorHints } from '$lib/model/type/medora/color-configuration.type';
 	import { badgeInlineStyleFromColor } from '$lib/tool/color/hospital-color-resolve.util';
@@ -168,9 +169,7 @@
 
 	<div class="flex min-w-0 flex-1 flex-col gap-0.5">
 		{#if isLoading}
-			<div class="text-xs leading-tight text-base-content/60">
-				Loading…
-			</div>
+			<WashDataLoading centered={false} />
 		{:else if !visit}
 			<div class="text-xs leading-tight text-base-content/60">
 				{emptyLabel}

@@ -1,4 +1,6 @@
 <script lang="ts">
+import WashDataLoading from '$lib/component/wash/loading/WashDataLoading.svelte';
+
 	import { LifeCycleUtil } from '$lib/util/life-cycle.util.svelte';
 	import type { AdminSummary } from '$lib/model/type/medora/admin-summary.type';
 	import type {
@@ -189,7 +191,7 @@
 							</p>
 							<p class="text-2xl font-bold tabular-nums">
 								{#if summaryLoading}
-									<span class="loading loading-spinner loading-sm"></span>
+									<WashDataLoading />
 								{:else}
 									{summary?.owners ?? 0}
 								{/if}
@@ -213,7 +215,7 @@
 							</p>
 							<p class="text-2xl font-bold tabular-nums">
 								{#if summaryLoading}
-									<span class="loading loading-spinner loading-sm"></span>
+									<WashDataLoading />
 								{:else}
 									{summary?.hospitals ?? 0}
 								{/if}
@@ -237,7 +239,7 @@
 							</p>
 							<p class="text-2xl font-bold tabular-nums">
 								{#if summaryLoading}
-									<span class="loading loading-spinner loading-sm"></span>
+									<WashDataLoading />
 								{:else}
 									{summary?.staff ?? 0}
 								{/if}
@@ -281,7 +283,7 @@
 
 			{#if activityLoading}
 				<div class="flex min-h-24 items-center justify-center">
-					<span class="loading loading-spinner loading-md text-primary"></span>
+					<WashDataLoading />
 				</div>
 			{:else if activity.length === 0}
 				<p

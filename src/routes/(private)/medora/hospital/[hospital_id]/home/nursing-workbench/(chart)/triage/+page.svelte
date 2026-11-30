@@ -50,13 +50,17 @@
 	import { redirectIfTwoFactorRequired } from '$lib/util/two-factor-gate.util';
 	import { throwUserFacingHttpError } from '$lib/util/user-facing-error.util';
 	import { m } from '$lib/paraglide/messages';
+	import { visitIdStrFromUrlOrState } from '$lib/util/medora-visit-scope.util';
 
 	const msg = m as Record<string, (inputs?: object) => string>;
 	const toastService = new ToastService();
 
 	const hospitalId = $derived(page.params.hospital_id ?? '');
 	const visitId = $derived(
-		parseUuid(page.url.searchParams.get('visitId') ?? '') ?? ''
+		visitIdStrFromUrlOrState(
+			page.url.searchParams.get('visitId'),
+			VisitState.visitId
+		)
 	);
 	const triageApi = $derived(
 		hospitalId

@@ -9,6 +9,7 @@
 		parseRangeValue
 	} from '$lib/util/wash-calendar-date.util';
 	import WashDateRangePicker from '$lib/component/wash/daterangepicker/WashDateRangePicker.svelte';
+	import WashDataLoading from '$lib/component/wash/loading/WashDataLoading.svelte';
 	import { m } from '$lib/paraglide/messages';
 	import type {
 		HospitalHomeCheckInRatio,
@@ -203,10 +204,7 @@
 
 		<div class="flex items-center gap-2">
 			{#if loading}
-				<span
-					class="loading loading-spinner loading-sm text-primary"
-					aria-hidden="true"
-				></span>
+				<WashDataLoading centered={false} />
 				<span class="sr-only">{msg.hospital_home_loading()}</span>
 			{/if}
 			<button

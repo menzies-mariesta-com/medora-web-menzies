@@ -35,34 +35,32 @@
 	{#if children}
 		{@render children()}
 	{/if}
-{:else if subPages.length > 0}
+{:else}
 	<div class="patient-subnav-wrapper">
-		<div role="tablist" class="patient-subnav-tabs">
-			{#each subPages as sub (sub.id)}
-				<button
-					type="button"
-					role="tab"
-					class="patient-subnav-tab"
-					class:active={pathMatches(sub.pageUrl)}
-					onclick={() => {
-						const url = navUrl(sub.pageUrl);
-						if (url) routerUtil.replaceRoute(url);
-					}}
-				>
-					{sub.name ?? m.untitled()}
-				</button>
-			{/each}
-		</div>
+		{#if subPages.length > 0}
+			<div role="tablist" class="patient-subnav-tabs">
+				{#each subPages as sub (sub.id)}
+					<button
+						type="button"
+						role="tab"
+						class="patient-subnav-tab"
+						class:active={pathMatches(sub.pageUrl)}
+						onclick={() => {
+							const url = navUrl(sub.pageUrl);
+							if (url) routerUtil.replaceRoute(url);
+						}}
+					>
+						{sub.name ?? m.untitled()}
+					</button>
+				{/each}
+			</div>
+		{/if}
 		<div class="patient-subnav-content">
 			{#if children}
 				{@render children()}
 			{/if}
 		</div>
 	</div>
-{:else}
-	{#if children}
-		{@render children()}
-	{/if}
 {/if}
 
 <style>

@@ -15,9 +15,22 @@ export function setPageData(data: PageWithRelations[]) {
 	fullPageData = data;
 }
 
+function layoutPageDataFromRoute(): PageWithRelations[] {
+	const raw = (page.data as { pageData?: PageWithRelations[] } | undefined)
+		?.pageData;
+	return Array.isArray(raw) ? raw : [];
+}
+
+/** Client store first; fall back to home layout `page.data` so SSR/hydration match. */
+function effectiveFullPageData(): PageWithRelations[] {
+	return fullPageData.length > 0
+		? fullPageData
+		: layoutPageDataFromRoute();
+}
+
 /** Use in reactive context, e.g. `$derived(getPageData())` */
 export function getPageData(): MedoraPageRow[] {
-	return pageRowsFrom(fullPageData);
+	return pageRowsFrom(effectiveFullPageData());
 }
 
 /** Nav rows from the raw page list (drops the `module` / `status` relations). */
@@ -29,7 +42,7 @@ export function pageRowsFrom(
 
 /** Use in reactive context, e.g. `$derived(getUniqueModuleData())` */
 export function getUniqueModuleData(): MedoraPageModuleRow[] {
-	return uniqueModulesFrom(fullPageData);
+	return uniqueModulesFrom(effectiveFullPageData());
 }
 
 /** One row per module referenced by a page, in first-seen order. */

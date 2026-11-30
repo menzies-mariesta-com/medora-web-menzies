@@ -7,6 +7,7 @@
 	import WashCardBody from '$lib/component/wash/card/body/WashCardBody.svelte';
 	import WashCardBodyTitle from '$lib/component/wash/card/body/title/WashCardBodyTitle.svelte';
 	import WashButton from '$lib/component/wash/button/WashButton.svelte';
+	import WashDataLoading from '$lib/component/wash/loading/WashDataLoading.svelte';
 	import WashDialog from '$lib/component/wash/dialog/WashDialog.svelte';
 	import WashDialogFooter from '$lib/component/wash/dialog/WashDialogFooter.svelte';
 	import WashSelect from '$lib/component/wash/select/WashSelect.svelte';
@@ -1108,7 +1109,7 @@
 {#snippet billingBillMarkup()}
 {#if visitId && !billingViewAll}
 	<div class="mb-2 flex flex-wrap items-center justify-end gap-2">
-		<WashTooltip tooltipText={tr(undefined, 'History')} className="">
+		<WashTooltip tooltipText={tr(undefined, 'History')}>
 			<WashButton
 				className="btn-outline btn-sm"
 				onClick={() => {
@@ -1123,7 +1124,7 @@
 {/if}
 
 <WashCard>
-	<WashCardBody className="gap-4">
+	<WashCardBody >
 		<div class="flex flex-wrap items-center justify-between gap-3">
 			<WashCardBodyTitle
 				>{billingViewAll
@@ -1142,7 +1143,6 @@
 									'billing_scope_close_all_not_ready',
 									'One or more visits are not ready to close.'
 								)}
-						className=""
 					>
 						<WashButton
 							className="btn-outline btn-sm"
@@ -1166,7 +1166,6 @@
 						tooltipText={canCloseBill
 							? tr(bm('bill_close'), 'Bill close')
 							: closeBlockedTooltip()}
-						className=""
 					>
 						<WashButton
 							className="btn-outline btn-sm"
@@ -1192,7 +1191,7 @@
 				<p class="text-sm text-error">{loadError}</p>
 			{/if}
 			{#if openBillDetailsLoading}
-				<p class="text-sm text-base-content/60">Loading all visits…</p>
+				<WashDataLoading label="Loading all visits…" />
 			{:else if openBillDetails.length === 0}
 				<p class="text-sm text-base-content/60">
 					{scopeMsg(
@@ -1222,12 +1221,12 @@
 				{#if loadError}
 					<p class="text-sm text-error">{loadError}</p>
 				{:else if isLoading}
-					<p class="text-sm text-base-content/60">
-						{tr(
+					<WashDataLoading
+						label={tr(
 							bm('loading_lines'),
 							'Loading billing lines…'
 						)}
-					</p>
+					/>
 				{:else if groups.length === 0}
 					<p class="text-sm text-base-content/60">
 						{tr(
@@ -1265,7 +1264,6 @@
 									bm('discount_open'),
 									'Discount'
 								)}
-								className=""
 							>
 								<WashButton
 									className="btn-primary btn-sm btn-circle"

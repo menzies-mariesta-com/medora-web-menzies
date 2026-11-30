@@ -16,6 +16,7 @@ alwaysApply: true
 
 ### `component/` (UI)
 - Target layout: `src/lib/component/{daisyui,d3,own}`.
+- **In-app data loading:** `WashDataLoading` (`$lib/component/wash/loading/`) — see `wash-data-loading.mdc`.
 - `daisyui/`: DaisyUI component wrappers (e.g. `DaisyUiTable`, etc.)
 - `d3/`: d3-specific components/logic.
 - `own/`: app-specific components.

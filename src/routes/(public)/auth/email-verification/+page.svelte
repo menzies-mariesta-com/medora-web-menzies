@@ -1,4 +1,6 @@
 <script lang="ts">
+import WashDataLoading from '$lib/component/wash/loading/WashDataLoading.svelte';
+
 	import { goto } from '$app/navigation';
 	import { page } from '$app/state';
 	import WashButton from '$lib/component/wash/button/WashButton.svelte';
@@ -171,8 +173,7 @@
 				onclick={handleResend}
 			>
 				{#if isResending}
-					<span class="loading loading-spinner loading-sm" aria-hidden="true"></span>
-					<span>{m.loading()}</span>
+					<WashDataLoading centered={false} />
 				{:else}
 					{resendSeconds > 0
 						? msg.auth_otp_resend_in({ seconds: String(resendSeconds) })

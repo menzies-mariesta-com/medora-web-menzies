@@ -1,4 +1,6 @@
 <script lang="ts">
+import WashDataLoading from '$lib/component/wash/loading/WashDataLoading.svelte';
+
 	import type { DialogSlotProps } from '$lib/model/interface/dialog.interface';
 	import WashInputField from '$lib/component/wash/inputfield/WashInputField.svelte';
 	import WashDialogFooter from '$lib/component/wash/dialog/WashDialogFooter.svelte';
@@ -151,8 +153,7 @@
 	>
 		{#if isConfirming}
 			<span class="inline-flex items-center gap-2">
-				<span class="loading loading-spinner loading-sm"></span>
-				Loading…
+				<WashDataLoading centered={false} />
 			</span>
 		{:else}
 			Save

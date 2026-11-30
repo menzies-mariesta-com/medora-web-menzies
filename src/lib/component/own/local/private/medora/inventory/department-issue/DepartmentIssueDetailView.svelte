@@ -1,4 +1,6 @@
 <script lang="ts">
+import WashDataLoading from '$lib/component/wash/loading/WashDataLoading.svelte';
+
 	import { goto } from '$app/navigation';
 	import WashButton from '$lib/component/wash/button/WashButton.svelte';
 	import WashCard from '$lib/component/wash/card/WashCard.svelte';
@@ -196,15 +198,11 @@
 			{/if}
 		</h1>
 	</div>
-	{#if loading}
-		<span
-			class="loading loading-sm loading-spinner"
-			aria-label={m.loading()}
-		></span>
-	{/if}
 </div>
 
-{#if detail && !loading}
+{#if loading}
+	<WashDataLoading />
+{:else if detail}
 	<WashCard className="mb-4">
 		<WashCardBody className="grid gap-3 sm:grid-cols-2">
 			<div>

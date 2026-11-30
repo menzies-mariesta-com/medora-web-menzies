@@ -25,7 +25,7 @@ import type {
 	import { getStaffPhotoDisplayUrl, getHospitalLogoDisplayUrl } from '$lib/util/staff-photo.util';
 	import AccountModal from '$lib/component/own/snippet/modal/AccountModal.svelte';
 	import type { AccountProfileSeed } from '$lib/model/type/medora/account-settings.type';
-	import { RoleEnum } from '$lib/model/enum/db-link';
+	import { RoleEnum, StatusEnum } from '$lib/model/enum/db-link';
 	import WashSelect from '$lib/component/wash/select/WashSelect.svelte';
 	import LucideHouse from '$lib/component/own/library/lucide/LucideHouse.svelte';
 	import LucideSearch from '$lib/component/own/library/lucide/LucideSearch.svelte';
@@ -229,7 +229,10 @@ import type {
 	const hoveredModulePages = $derived.by(() => {
 		if (hoveredModuleId == null) return [];
 		return orderedPageList.filter(
-			(p) => p.moduleId === hoveredModuleId && p.parentId == null
+			(p) =>
+				p.moduleId === hoveredModuleId &&
+				p.parentId == null &&
+				p.statusId === StatusEnum.ACTIVE
 		);
 	});
 

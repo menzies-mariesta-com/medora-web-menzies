@@ -1,4 +1,6 @@
 <script lang="ts">
+import WashDataLoading from '$lib/component/wash/loading/WashDataLoading.svelte';
+
 	import { page } from '$app/state';
 	import WashButton from '$lib/component/wash/button/WashButton.svelte';
 	import WashCard from '$lib/component/wash/card/WashCard.svelte';
@@ -236,7 +238,7 @@
 		</p>
 
 		{#if loading}
-			<p class="text-sm text-base-content/60">Loading…</p>
+			<WashDataLoading />
 		{:else if loadError}
 			<p class="text-sm text-error">{loadError}</p>
 		{:else}

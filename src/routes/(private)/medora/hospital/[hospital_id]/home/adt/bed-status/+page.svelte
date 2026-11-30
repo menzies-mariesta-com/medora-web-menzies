@@ -2,6 +2,7 @@
 	import { goto } from '$app/navigation';
 	import { page } from '$app/state';
 	import WashButton from '$lib/component/wash/button/WashButton.svelte';
+	import WashDataLoading from '$lib/component/wash/loading/WashDataLoading.svelte';
 	import WashCardBody from '$lib/component/wash/card/body/WashCardBody.svelte';
 	import WashCard from '$lib/component/wash/card/WashCard.svelte';
 	import WashInputField from '$lib/component/wash/inputfield/WashInputField.svelte';
@@ -438,7 +439,7 @@
 	</WashCard>
 
 	{#if isLoading && rows.length === 0}
-		<p class="text-sm text-base-content/60">Loading beds…</p>
+		<WashDataLoading label="Loading beds…"  />
 	{:else if board.length === 0}
 		<p class="text-sm text-base-content/60">No beds</p>
 	{:else}
@@ -530,7 +531,7 @@
 														<WashButton
 															type="button"
 															variant="primary"
-															size="xs"
+															
 															square
 															onClick={() => openNursing(bed)}
 														>
@@ -545,7 +546,7 @@
 														<WashButton
 															type="button"
 															variant="secondary"
-															size="xs"
+															
 															square
 															onClick={() => openEmr(bed)}
 														>
@@ -562,7 +563,7 @@
 														<WashButton
 															type="button"
 															variant="warning"
-															size="xs"
+															
 															square
 															onClick={() => handleDischarge(bed)}
 														>

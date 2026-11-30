@@ -9,7 +9,7 @@ export type ApiRouteTierId =
 	| 'dashboard-short'
 	| 'default-short';
 
-/** Per-route GET cache tier (211 API handlers). */
+/** Per-route GET cache tier (233 API handlers). */
 export const API_ROUTE_TIER_BY_TEMPLATE: Record<string, ApiRouteTierId> = {
 	"/api/ai/chat": "no-store",
 	"/api/cron/inventory-stock-alerts": "no-store",
@@ -184,6 +184,28 @@ export const API_ROUTE_TIER_BY_TEMPLATE: Record<string, ApiRouteTierId> = {
 	"/api/medora/hospital/:hospital_id/home/perioperative/surgical-case": "no-store",
 	"/api/medora/hospital/:hospital_id/home/registration/patient/list": "no-store",
 	"/api/medora/hospital/:hospital_id/home/registration/patient/registration": "no-store",
+	"/api/medora/hospital/:hospital_id/home/reports/audit/discount-audit": "default-short",
+	"/api/medora/hospital/:hospital_id/home/reports/audit/unbilled-services": "default-short",
+	"/api/medora/hospital/:hospital_id/home/reports/billing/collections-aging": "default-short",
+	"/api/medora/hospital/:hospital_id/home/reports/billing/daily-revenue": "default-short",
+	"/api/medora/hospital/:hospital_id/home/reports/billing/discount-analysis": "default-short",
+	"/api/medora/hospital/:hospital_id/home/reports/billing/ip-financial-snapshot": "default-short",
+	"/api/medora/hospital/:hospital_id/home/reports/billing/open-bills": "default-short",
+	"/api/medora/hospital/:hospital_id/home/reports/billing/revenue-by-category": "default-short",
+	"/api/medora/hospital/:hospital_id/home/reports/billing/revenue-by-department": "default-short",
+	"/api/medora/hospital/:hospital_id/home/reports/clinical/cpoe-activity-by-doctor": "default-short",
+	"/api/medora/hospital/:hospital_id/home/reports/clinical/patient-activity": "default-short",
+	"/api/medora/hospital/:hospital_id/home/reports/clinical/revenue-by-doctor": "default-short",
+	"/api/medora/hospital/:hospital_id/home/reports/inventory/department-consumption": "default-short",
+	"/api/medora/hospital/:hospital_id/home/reports/inventory/expired": "default-short",
+	"/api/medora/hospital/:hospital_id/home/reports/inventory/grn-po-variance": "default-short",
+	"/api/medora/hospital/:hospital_id/home/reports/inventory/low-stock": "default-short",
+	"/api/medora/hospital/:hospital_id/home/reports/inventory/movement": "default-short",
+	"/api/medora/hospital/:hospital_id/home/reports/inventory/stock-valuation": "default-short",
+	"/api/medora/hospital/:hospital_id/home/reports/management/branch-summary": "default-short",
+	"/api/medora/hospital/:hospital_id/home/reports/management/ip-census-revenue": "default-short",
+	"/api/medora/hospital/:hospital_id/home/reports/procurement/open-po-pipeline": "default-short",
+	"/api/medora/hospital/:hospital_id/home/reports/procurement/vendor-spend": "default-short",
 	"/api/medora/master/lookup": "master-long",
 	"/api/medora/master/status": "master-long",
 	"/api/medora/notification": "no-store",

@@ -1,4 +1,6 @@
 <script lang="ts">
+import WashDataLoading from '$lib/component/wash/loading/WashDataLoading.svelte';
+
 	import type { DialogSlotProps } from '$lib/model/interface/dialog.interface';
 	import WashButton from '$lib/component/wash/button/WashButton.svelte';
 	import WashCard from '$lib/component/wash/card/WashCard.svelte';
@@ -417,7 +419,7 @@
 	class="flex h-full min-h-0 w-full min-w-0 flex-col items-center justify-center overflow-hidden"
 >
 	{#if !loaded}
-		<p class="py-4 text-base-content/70">Loading…</p>
+		<WashDataLoading />
 	{:else}
 		<WashCard
 			className="min-h-0 min-w-0 w-full flex-1 flex flex-col overflow-hidden bg-base-200 shadow-sm"
